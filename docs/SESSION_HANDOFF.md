@@ -4,7 +4,7 @@
 
 ### 현재 목표와 완료 상태
 
-이번 작업은 DeviceBook의 교육 패턴을 기존 Slidev 발표자료에 독자적으로 재해석하고, 향후 모든 슬라이드에 재사용할 영구 규칙을 만드는 것입니다. **로컬 구현·전체 검증 완료, 2026-11-27 사용자의 명시 승인으로 Commit·main 반영·Pages 배포를 진행 중**입니다. 실제 결과는 Actions 확인 후 갱신합니다. 아래 11월 8일 기록은 이전 Warm 테마 배포의 이력입니다.
+이번 작업은 DeviceBook의 교육 패턴을 기존 Slidev 발표자료에 독자적으로 재해석하고, 향후 모든 슬라이드에 재사용할 영구 규칙을 만드는 것입니다. **로컬 구현·전체 검증·Commit·main 반영·Pages Build/Deploy 완료**입니다. 2026-11-27 사용자의 명시 승인에 따라 배포했습니다. 공개 사이트 실제 UI는 실행 환경의 네트워크 차단으로 미검증입니다. 아래 11월 8일 기록은 이전 Warm 테마 배포의 이력입니다.
 
 - 저장소 `tacona1016/lecture`, 로컬 `C:\lecture`, 브랜치 `main`, Pages `https://tacona1016.github.io/lecture/`, base `/lecture/`입니다.
 - 12개 챕터/93장/37 aliases/980px·16:9/Warm Technical/Noto Sans KR/KaTeX/기존 계산·회로·Quiz·라우팅을 유지합니다. 프레임워크·의존성·배포 workflow를 바꾸지 않았습니다.
@@ -39,7 +39,10 @@
 
 ### GitHub / Supabase / Vercel 및 보존 주의
 
-- 2026-11-27 연결 GitHub 도구의 read-only 조회에서 원격 main은 `764f9ded756764ede9aa7f4a69f97faaec445007` 그대로였습니다. 이전 앱 배포 Commit은 `9f0522d437c4562bdb1c942b970f2592c08d7fbc`입니다. 이번 작업의 Commit hash/Actions Run/배포 결과는 없습니다.
+- 앱 Commit: [3f76087fc3ba93330ca88aa15334771a976c9179](https://github.com/tacona1016/lecture/commit/3f76087fc3ba93330ca88aa15334771a976c9179), parent `764f9ded756764ede9aa7f4a69f97faaec445007`. 변경 18개/기존 187개 보존, GitHub 연결 도구로 force=false fast-forward 반영을 확인했습니다. 로컬 `.git` 보호를 우회하지 않았습니다.
+- [Actions 46004225555](https://github.com/tacona1016/lecture/actions/runs/46004225555): completed/success. Build `140523213942`, Deploy `140523487759` 모두 success. CI 설치 711 packages/테스트 12/12/93장·37 alias/build 4.70초/17개 entry refs 검사 PASS입니다. 배포 성공 로그는 `2026-11-27T13:07:12.8865010Z Reported success!`입니다.
+- Pages: https://tacona1016.github.io/lecture/ . 배포 완료 후 실제 Chrome 재접속은 `ERR_NETWORK_ACCESS_DENIED`, 별도 웹 도구도 접근 불가였습니다. UI/Network 404의 공개 환경 실측은 미검증이며, 로컬 477+9화면 PASS와 구분합니다. `output/playwright/devicebook-deployed-access.png`, `output/devicebook-ci-{build,deploy}.log`, `output/devicebook-deployment.json`에 증거를 보존합니다.
+- 배포 결과를 적는 후속 문서 Commit은 `[skip ci]`로 앱 소스를 유지하며 main에 반영합니다. 최종 문서 Commit hash는 `output/devicebook-deployment.json`과 원격 main에서 확인합니다. 이 문서에 자기 자신의 Commit hash를 재귀적으로 기록하지 않습니다.
 - 로컬 `.git`은 쓰기 보호되며 initial HEAD `1d4cf1be13912196bdc56d78e62c7385e9849797`가 남아 있습니다. 기존 M/??에는 이미 원격 반영된 이전 작업도 포함됩니다. reset/clean/stage 전체/force push를 하지 않습니다.
 - 시작 시 202개 파일을 `output/devicebook-baseline/manifest.json`과 사본으로 보존했습니다. 이번 변경은 이 baseline과의 차이로 구분합니다. 보호된 Skill은 사용자 복사로만 갱신했습니다. 현재 git diff의 CRLF→LF 안내를 파일 손실로 해석하지 않습니다.
 - 이번 변경은 기존 15개 수정 + 3개 신규 = 18개 파일이며, 나머지 기존 187개는 동일합니다. `output/devicebook-change-manifest.json`과 `output/devicebook-changes.patch`가 이번 차이만 담습니다. output을 삭제하면 해당 로컬 증거도 사라지므로 필요한 동안 보존합니다.
@@ -49,8 +52,8 @@
 
 1. 이 최신 섹션, AGENTS, 디자인 가이드/Skill/검토 보고서를 읽고 Git 상태와 baseline 차이를 확인합니다. 완료한 구현·전체 QA를 이유 없이 반복하지 않습니다.
 2. 원본 DeviceBook의 실제 UI, 실제 강의실 프로젝터 환경은 미검증입니다. 필요할 때 네트워크가 허용된 일반 브라우저/현장 환경에서 확인합니다. 원본 미확인 CSS를 추정해 기록하지 않습니다.
-3. 이번 변경은 아직 배포되지 않았습니다. 사용자가 명시 승인한 경우에만 최신 원격 main/tree를 다시 읽고, 이번 변경 파일과 앞서 미반영된 handoff 요약을 검토해 정상 fast-forward 반영합니다. 오래된 local HEAD 기준 전체 diff를 그대로 올리지 않습니다.
-4. 반영 후 실제 Actions Build/Deploy 로그와 공개 Pages UI를 확인합니다. 새 CI 실패가 있을 때만 gh-fix-ci를 적용합니다. 배포 성공과 공개 UI 실측을 구분합니다.
+3. 이번 변경은 이미 배포됐습니다. 원격 main/tree와 `output/devicebook-deployment.json`을 대조하고 재Commit/재Push/재배포하지 않습니다. 이후 새 변경은 그 시점의 사용자 승인 범위에 따라 진행합니다. 오래된 local HEAD 기준 전체 diff를 그대로 올리지 않습니다.
+4. 네트워크가 허용된 환경에서 공개 Pages의 테마·Start/목차·alias reload·Quiz/Lab·console/404를 확인합니다. 동일한 네트워크 차단만으로 코드를 수정하거나 재배포하지 않습니다. 실제 새 CI 실패가 있을 때만 gh-fix-ci를 적용합니다.
 5. 로컬 재검사가 필요하면 `npm run preview -- --base /lecture/ --port 4181` 후 browser-qa의 기존 CLI 절차/`devicebook-*` QA script를 사용합니다. 새 기능은 별도 요청 전 시작하지 않습니다.
 
 ## 압축 후 재개 요약 — 2026-11-08 (이 섹션 우선)

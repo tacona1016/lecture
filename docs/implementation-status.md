@@ -1,6 +1,6 @@
 # Implementation status
 
-## DeviceBook design reference — 2026-11-27 (현재 작업)
+## DeviceBook design reference — 2026-11-27 main 반영 / Build·Deploy 성공
 
 - 기준: 기존 202개 파일을 `output/devicebook-baseline/manifest.json` 및 사본으로 보존했습니다. 기존 `.git` HEAD가 오래된 상태이므로 기존 M/??를 이번 변경으로 간주하지 않습니다. 로컬 검증 후 2026-11-27 사용자가 이번 변경의 Commit·main 반영·원격 배포를 명시 승인했습니다.
 - Phase A 완료: DeviceBook 홈/Crystal/MOSFET 공개 문서 분석. 실제 Chrome은 세 URL 모두 ERR_NETWORK_ACCESS_DENIED로 차단됐고, 원본 CSS 수치·실행 UI는 미검증으로 구분했습니다. 기존 로컬 대표 39개 Before 화면을 3해상도로 캡처했습니다.
@@ -12,8 +12,9 @@
 - 폰트: CDP 제목 93개·한글 396종 및 SVG/표/버튼/Mermaid custom Noto, KaTeX_Math 보존. WOFF2 124개/CSS URL 183개/로컬 base/OFL PASS. 공통 규칙·수식·순수 계산/입력 script·SVG 회로·기존 route/Quiz/operation·기존 dependency/workflow는 보존 검사를 통과했습니다.
 - 검토 자료: [devicebook-review.md](devicebook-review.md), [design-reference.md](design-reference.md), `output/devicebook-validation.json`, [Before/After 비교](../output/playwright/devicebook-comparison.html).
 - 마지막 검토: Full Adder WHY에 예측 조건 111을 명시해 현재 입력과 혼동하지 않도록 했습니다. production build/check:build 및 해당 9화면(3단계 × 3해상도) 재검사 PASS이며 최종 JSON/PNG에 반영했습니다.
-- 남은 항목: 원본 DeviceBook 실행 UI와 실제 강의실 프로젝터 미검증. 이번 변경의 새 Commit/Push/배포는 수행하지 않았습니다. 원격 main은 2026-11-27 조회에서 764f9ded 그대로입니다.
-- 정확한 재개 지점: 로컬 구현/검증은 완료됐으므로 반복 개발하지 않습니다. 사용자가 이번 변경의 배포를 명시 승인하면 최신 원격 main/tree와 이번 baseline의 변경 파일만 대조하고 정상 fast-forward 반영 후 Actions Build/Deploy 및 공개 UI를 확인합니다. 기존 `.git` initial HEAD를 근거로 reset/clean하거나 전체 M/??를 다시 반영하지 않습니다.
+- 원격 완료: [Commit 3f76087](https://github.com/tacona1016/lecture/commit/3f76087fc3ba93330ca88aa15334771a976c9179), [Run 46004225555](https://github.com/tacona1016/lecture/actions/runs/46004225555) completed/success. Build 140523213942 / Deploy 140523487759 모두 success입니다. 실제 CI 테스트 12/12, 93장/37 aliases, build 4.70초, 17개 entry refs도 PASS입니다. Deploy success는 2026-11-27T13:07:12.8865010Z입니다. 기존 187개 파일을 보존한 force=false fast-forward이며, output은 배포하지 않았습니다.
+- 남은 검증: 원본 DeviceBook 실행 UI/강의실 프로젝터와 공개 Pages UI입니다. 배포 후 공개 사이트 Chrome 재접속은 ERR_NETWORK_ACCESS_DENIED, 웹 도구도 접근 불가였습니다. GitHub 배포 성공과 실제 UI 실측을 구분합니다.
+- 정확한 재개 지점: 구현/전체 로컬 QA/원격 배포는 완료됐으므로 반복하지 않습니다. 최신 원격 main과 후속 문서 Commit을 대조한 뒤 네트워크가 허용된 환경에서 공개 UI를 검증합니다. 기존 `.git` initial HEAD를 근거로 reset/clean하거나 전체 M/??를 다시 반영하지 않습니다. 같은 네트워크 차단 때문에 재배포하지 않습니다.
 
 ## Warm Technical migration — 2026-11-08 main 반영 / Build·Deploy 성공
 

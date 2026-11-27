@@ -73,7 +73,7 @@ Lab은 초기 질문/목표 → 1클릭 정답·실습 → 2클릭 WHY입니다.
 | 공개 산출물 | PASS · source/doc/private note marker 미포함, `/lecture/`의 CSS/JS/SVG/font 경로 |
 | Lint | 미실행 · 기존 lint script 없음 |
 | Git diff | PASS · `git diff --check`, 기존 CRLF→LF 안내만 발생 |
-| 이번 Actions/배포 | 미실행 · 새 Push/배포 승인 없음 |
+| 이번 Actions/배포 | PASS · [Run 46004225555](https://github.com/tacona1016/lecture/actions/runs/46004225555), Build/Deploy 모두 success |
 
 원자료: [검증 JSON](../output/devicebook-validation.json), `output/devicebook-{test,content,build,artifact}.log`, `output/devicebook-preservation.json`, `output/playwright/devicebook-*-report.txt`와 PNG입니다. output은 기존 ignore 정책에 따라 Git/Pages에 포함하지 않습니다. 장기 증거 보관은 별도로 수행합니다.
 
@@ -83,5 +83,6 @@ Lab은 초기 질문/목표 → 1클릭 정답·실습 → 2클릭 WHY입니다.
 
 - 새 슬라이드는 주 pattern을 선택하고 공통 토큰/패널/LearningPrompt/QuizReveal 및 기존 Lab을 우선합니다. 가이드와 Skill의 6단계 workflow로 기술 검증과 실제 발표 QA를 수행합니다.
 - 알려진 로컬 기능/시각 오류는 없습니다. 실제 교실 프로젝터와 원본 DeviceBook 실행 UI는 미검증입니다.
-- 이번 변경은 로컬만입니다. 원격 main은 2026-11-27 read-only 조회에서 `764f9ded756764ede9aa7f4a69f97faaec445007`였습니다. 새 Commit/Push/배포는 없습니다. 이번 변경의 배포 승인을 받은 다음 최신 원격 tree와 비교합니다.
+- 사용자 명시 승인 후 [Commit 3f76087](https://github.com/tacona1016/lecture/commit/3f76087fc3ba93330ca88aa15334771a976c9179)을 main에 정상 fast-forward 반영했습니다. [Actions 46004225555](https://github.com/tacona1016/lecture/actions/runs/46004225555)는 completed/success이며 Build 140523213942/Deploy 140523487759 모두 success입니다. Deploy success 로그는 2026-11-27T13:07:12.8865010Z입니다.
+- 공개 주소는 https://tacona1016.github.io/lecture/ 입니다. 배포 후 실제 Chrome 재접속은 ERR_NETWORK_ACCESS_DENIED, 별도 웹 도구도 접근 불가였으므로 공개 UI는 미검증입니다. CI 로그는 `output/devicebook-ci-{build,deploy}.log`, 배포 메타데이터는 `output/devicebook-deployment.json`에 보존합니다. 후속 문서 Commit은 `[skip ci]`로 앱 소스를 유지합니다.
 - `.git`은 쓰기 보호되며 오래된 initial HEAD가 남아 있습니다. 기존 M/??를 이번 변경으로 단정하거나 reset/clean하지 않습니다. Supabase/Vercel/DB/migration 변경은 없습니다.
