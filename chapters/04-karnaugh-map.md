@@ -59,6 +59,9 @@ $M_5=(\overline A+B+\overline C)$는 같은 행에서만 0입니다.
 
 $F(A,B,C,D)=\Sigma m(0,2,5,7,8,10,13,15)$입니다.
 
+<div class="map-example">
+<div class="map-grid">
+
 | AB \ CD | 00 | 01 | 11 | 10 |
 | --- | --- | --- | --- | --- |
 | 00 | 1 α | 0 | 0 | 1 α |
@@ -66,11 +69,26 @@ $F(A,B,C,D)=\Sigma m(0,2,5,7,8,10,13,15)$입니다.
 | 11 | 0 | 1 β | 1 β | 0 |
 | 10 | 1 α | 0 | 0 | 1 α |
 
+</div>
+<div class="map-reading">
+<div class="group-reading"><b>α · Wraparound</b>
+
 **α:** 네 모서리를 묶으면 B=0, D=0만 남습니다 → $\overline B\overline D$.
+
+</div>
+<div class="group-reading"><b>β · Center group</b>
 
 **β:** 중앙 2×2를 묶으면 B=1, D=1만 남습니다 → $BD$.
 
+</div>
+</div>
+</div>
+
+<div class="formula-panel">
+
 $$F=\overline B\overline D+BD=\overline{B\oplus D}$$
+
+</div>
 
 ---
 

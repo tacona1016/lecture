@@ -57,6 +57,8 @@ class: operation-slide
 
 Launch clock 도착을 시간 0으로 둡니다. $U_s\ge0$는 setup uncertainty입니다.
 
+<div class="formula-panel equation-model">
+
 $$
 \begin{aligned}
 Arrival_{max}&=T_{cq,max}+T_{comb,max}\\
@@ -64,6 +66,8 @@ Required_s&=T_{clk}+skew-T_{setup}-U_s\\
 Slack_s&=Required_s-Arrival_{max}
 \end{aligned}
 $$
+
+</div>
 
 - Slack ≥ 0: 이 모델에서 setup 조건을 충족합니다.
 - Slack < 0: capture가 요구하는 시간보다 늦습니다.
@@ -124,12 +128,22 @@ Positive skew는 capture clock이 늦게 도착한다는 뜻입니다.
 
 ---
 routeAlias: lab-timing
+clicks: 2
 class: lab-slide
 ---
 
 # Setup Timing Simulator
 
-<SetupTimingSimulator />
+<LearningPrompt mode="challenge" :step="$clicks">
+
+Slack &lt; 0을 만든 뒤, 0 ns 이상으로 복구하세요.
+
+<template #answer>목표: PASS · Slack ≥ 0 ns</template>
+</LearningPrompt>
+
+<div v-click="1" :inert="$clicks < 1" :aria-hidden="$clicks < 1">
+<SetupTimingSimulator :step="$clicks" />
+</div>
 
 ---
 routeAlias: quiz-ch09

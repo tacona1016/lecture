@@ -98,9 +98,16 @@ $$
 
 # Simplification to a Circuit
 
+<div class="equivalence-summary">
+<div class="formula-panel">
+
 $$
 F=AB+A\overline B=A(B+\overline B)=A
 $$
+
+</div>
+<p class="concept-question">같은 진리표를 더 단순한 회로로 만들 수 있을까요?</p>
+</div>
 
 <LocalDiagram src="images/gates.svg" alt="A and B feed one AND; A and inverted B feed another AND; both outputs feed OR, equivalent to a wire carrying A" />
 
@@ -109,18 +116,26 @@ $$
 | AB + A¬B | 0 | 0 | 1 | 1 |
 | A | 0 | 0 | 1 | 1 |
 
-논리 동치와 지연 동치는 다릅니다. 실제 게이트에는 지연이 있습니다.
+<p class="design-implication"><b>Design implication</b> 논리 동치와 지연 동치는 다릅니다. 실제 게이트에는 지연이 있습니다.</p>
 
 ---
 routeAlias: lab-gates
+clicks: 2
 class: lab-slide
 ---
 
 # Logic Gate Simulator
 
-게이트와 입력을 바꾸고, 선택한 진리표의 행을 확인하세요.
+<LearningPrompt :step="$clicks">
 
-<LogicGateSimulator />
+A=B=1일 때 XOR와 OR의 출력은 같을까요?
+
+<template #answer>XOR = 0 · OR = 1</template>
+</LearningPrompt>
+
+<div v-click="1" :inert="$clicks < 1" :aria-hidden="$clicks < 1">
+<LogicGateSimulator :step="$clicks" />
+</div>
 
 ---
 routeAlias: quiz-ch02

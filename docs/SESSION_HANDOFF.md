@@ -1,5 +1,127 @@
 # Session Handoff
 
+## DeviceBook design reference — 2026-11-27 (최신 상태, 이 섹션 우선)
+
+### 현재 목표와 완료 상태
+
+이번 작업은 DeviceBook의 교육 패턴을 기존 Slidev 발표자료에 독자적으로 재해석하고, 향후 모든 슬라이드에 재사용할 영구 규칙을 만드는 것입니다. **로컬 구현·전체 검증 완료, 2026-11-27 사용자의 명시 승인으로 Commit·main 반영·Pages 배포를 진행 중**입니다. 실제 결과는 Actions 확인 후 갱신합니다. 아래 11월 8일 기록은 이전 Warm 테마 배포의 이력입니다.
+
+- 저장소 `tacona1016/lecture`, 로컬 `C:\lecture`, 브랜치 `main`, Pages `https://tacona1016.github.io/lecture/`, base `/lecture/`입니다.
+- 12개 챕터/93장/37 aliases/980px·16:9/Warm Technical/Noto Sans KR/KaTeX/기존 계산·회로·Quiz·라우팅을 유지합니다. 프레임워크·의존성·배포 workflow를 바꾸지 않았습니다.
+- 2026-11-27 사용자가 이번 변경에 대해 “git commit, push, 원격 배포 해줘”라고 명시 승인했습니다. 최신 원격 tree에 이번 파일만 반영하고 force=false를 유지합니다.
+
+### 구현과 주요 설계 결정
+
+- 참조 홈/Crystal/MOSFET 실제 Chrome 접근은 모두 `ERR_NETWORK_ACCESS_DENIED`였습니다. 공개 웹 문서는 확인했으나 원본 CSS 크기·여백·색상·실행 UI는 확인했다고 주장하지 않습니다. 외부 코드·본문·자산은 복제하지 않았습니다.
+- [design-reference.md](design-reference.md): 14개 항목의 영구 기준. 확인된 관찰과 자체 디자인을 구분하고, 외부 사이트가 바뀌어도 사용자의 디자인 변경 요청 전까지 기준을 유지합니다.
+- `AGENTS.md`의 Presentation Design Reference와 기존 Skill의 description/6단계 workflow를 실제 갱신했습니다. 보호된 Skill은 준비안을 사용자가 복사했고 실제 일치와 기존 기술 검증 규칙 보존을 확인했습니다.
+- 챕터 흐름은 Concept→Diagram→Equation→Interactive→Design Implication→Quiz를 우선합니다. 주 pattern은 Concept/Diagram/Equation/Comparison/Interactive/Predict/Challenge/Quiz 중 하나입니다. 한 장에 모두 넣지 않습니다.
+- 공통 styles: 의미 기반 기존 Warm 팔레트 그대로, 8/16/24/32px spacing, chapter objectives, 회로/수식/해석/Quiz 패널. Cover/Contents, Boolean·K-map·Timing 대표 레이아웃을 개선했습니다. Adder/SRAM은 기존 단계·신호 경로에 프레임과 모델 한계 구분을 적용합니다.
+- 새 `components/LearningPrompt.vue`와 기존 세 Lab: 초기 질문/목표→1클릭 정답·실습→2클릭 WHY. 숨긴 실습은 `inert`/`aria-hidden` 처리합니다. 별도 발표 상태 관리는 만들지 않았고 입력값은 공개 단계를 바꿔도 유지됩니다.
+- Gate/Full Adder는 Predict, Setup Timing은 음수 slack→0 ns 이상으로 복구하는 Challenge입니다. 기존 순수 계산과 입력/Reset script는 presentation prop 외에 동일합니다. 기존 12 Quiz와 9 operation의 진행 논리는 보존했습니다.
+
+### 핵심 수정 파일
+
+- 규칙/문서: `AGENTS.md`, `.agents/skills/slidev-seminar/SKILL.md`, `docs/design-reference.md`, `docs/devicebook-review.md`, `docs/browser-qa.md`, `docs/implementation-status.md`, 이 문서.
+- 화면: `styles/index.css`, `slides.md`, `chapters/02-boolean-algebra.md`, `04-karnaugh-map.md`, `05-adders.md`, `09-timing-sta.md`.
+- 컴포넌트/검사: `components/LearningPrompt.vue`, `LogicGateSimulator.vue`, `FullAdderSimulator.vue`, `SetupTimingSimulator.vue`, `scripts/check-content.mjs`.
+- 구조는 기존 entry→chapter Markdown→Vue/pure lib→로컬 SVG/Mermaid/KaTeX입니다. `lib/logic.mjs`, `lib/presentation.mjs`, 기존 tests, 8 SVG, Chapter 12, font vendor/package/lock, global-bottom 및 workflow는 baseline과 byte 단위로 동일합니다.
+
+### 테스트와 발견·해결한 문제
+
+- npm ci PASS(711), npm test PASS(12/12), check:content PASS(12/93/37), `npm run build -- --base /lecture/` PASS(`--without-notes`), check:build PASS(17 refs/SPA fallback). lint script는 없습니다.
+- 실제 Playwright 전체: 1920×1080 / 1366×768 / 1280×720, 각 159상태 = 477화면. 정·역방향 포함 clipping/주요 영역 겹침/contrast/math/SVG/Mermaid/console/404/외부 실행 요청 오류 0.
+- Gate 24/FA 8을 각 해상도에서, Timing ±skew/0 ns/음수 slack/64 corner/6 sliders/Reset을 확인했습니다. Quiz 12개, 기존 operation 9종 복원, 새 Lab 3×3 공개·inert·키보드·입력 유지·목표 달성, Start/12 TOC/alias reload/전체 화면/Presenter/빈 notes PASS입니다.
+- 폰트: 실제 CDP 제목 93개와 한글 396종 custom Noto. SVG/표/버튼/Mermaid Noto, 수식 KaTeX_Math, WOFF2 124개/CSS URL 183개/OFL/로컬 base PASS. Mermaid Shadow DOM 24화면, K-map 16셀/그룹/Gray × 3해상도도 검증했습니다.
+- 초기 Boolean 하단 설명, Full Adder 프레임 여유, Timing Lab Footer 간섭은 여백·결과 행 통합으로 수정하고 최종 전체 검사에서 재확인했습니다. 알려진 로컬 기능/시각 오류는 없습니다.
+- 마지막 Full Adder WHY 문구에는 예측 조건 111을 명시했습니다. 이후 production build/check:build 및 해당 9화면을 재검사해 PASS였고, `output/playwright/devicebook-audit-verified.json`과 최종 JSON/PNG에 반영했습니다.
+- 증거: [devicebook-review.md](devicebook-review.md), `output/devicebook-validation.json`, `output/devicebook-preservation.json`, `output/devicebook-{test,content,build,artifact}.log`, `output/playwright/devicebook-*.{cjs,json,png}`. Before 39개/After 477개와 [비교 HTML](../output/playwright/devicebook-comparison.html)을 보관했습니다. output은 ignore되며 Git/배포에는 포함하지 않습니다.
+
+### GitHub / Supabase / Vercel 및 보존 주의
+
+- 2026-11-27 연결 GitHub 도구의 read-only 조회에서 원격 main은 `764f9ded756764ede9aa7f4a69f97faaec445007` 그대로였습니다. 이전 앱 배포 Commit은 `9f0522d437c4562bdb1c942b970f2592c08d7fbc`입니다. 이번 작업의 Commit hash/Actions Run/배포 결과는 없습니다.
+- 로컬 `.git`은 쓰기 보호되며 initial HEAD `1d4cf1be13912196bdc56d78e62c7385e9849797`가 남아 있습니다. 기존 M/??에는 이미 원격 반영된 이전 작업도 포함됩니다. reset/clean/stage 전체/force push를 하지 않습니다.
+- 시작 시 202개 파일을 `output/devicebook-baseline/manifest.json`과 사본으로 보존했습니다. 이번 변경은 이 baseline과의 차이로 구분합니다. 보호된 Skill은 사용자 복사로만 갱신했습니다. 현재 git diff의 CRLF→LF 안내를 파일 손실로 해석하지 않습니다.
+- 이번 변경은 기존 15개 수정 + 3개 신규 = 18개 파일이며, 나머지 기존 187개는 동일합니다. `output/devicebook-change-manifest.json`과 `output/devicebook-changes.patch`가 이번 차이만 담습니다. output을 삭제하면 해당 로컬 증거도 사라지므로 필요한 동안 보존합니다.
+- Supabase/Vercel/DB/migration 변경은 없습니다. 이 저장소에 연동 설정/의존성은 없으며 이번에 외부 계정 리소스를 확인하지 않았습니다. 외부 계정 전체 상태는 미확인입니다.
+
+### 남은 작업과 정확한 재개 순서
+
+1. 이 최신 섹션, AGENTS, 디자인 가이드/Skill/검토 보고서를 읽고 Git 상태와 baseline 차이를 확인합니다. 완료한 구현·전체 QA를 이유 없이 반복하지 않습니다.
+2. 원본 DeviceBook의 실제 UI, 실제 강의실 프로젝터 환경은 미검증입니다. 필요할 때 네트워크가 허용된 일반 브라우저/현장 환경에서 확인합니다. 원본 미확인 CSS를 추정해 기록하지 않습니다.
+3. 이번 변경은 아직 배포되지 않았습니다. 사용자가 명시 승인한 경우에만 최신 원격 main/tree를 다시 읽고, 이번 변경 파일과 앞서 미반영된 handoff 요약을 검토해 정상 fast-forward 반영합니다. 오래된 local HEAD 기준 전체 diff를 그대로 올리지 않습니다.
+4. 반영 후 실제 Actions Build/Deploy 로그와 공개 Pages UI를 확인합니다. 새 CI 실패가 있을 때만 gh-fix-ci를 적용합니다. 배포 성공과 공개 UI 실측을 구분합니다.
+5. 로컬 재검사가 필요하면 `npm run preview -- --base /lecture/ --port 4181` 후 browser-qa의 기존 CLI 절차/`devicebook-*` QA script를 사용합니다. 새 기능은 별도 요청 전 시작하지 않습니다.
+
+## 압축 후 재개 요약 — 2026-11-08 (이 섹션 우선)
+
+아래 내용이 현재 상태입니다. 뒤의 세부 이력은 각 기록 시점의 상태이며, 이전 Commit의 미배포·승인 대기·검사 수치를 현재 상태로 해석하지 마세요. 이번 요청은 Context 보존을 위한 문서 정리입니다. 새로운 기능 개발이나 설정 변경을 시작하지 않습니다.
+
+### 목표와 유지할 요구사항
+
+- 프로젝트는 `C:\lecture`, 저장소는 `tacona1016/lecture`, 브랜치는 `main`입니다. Slidev + Vue 3 기반의 공개 정적 강의이며 GitHub Pages 주소는 https://tacona1016.github.io/lecture/ , base는 `/lecture/`입니다.
+- 현재 목표였던 **강의자 발표 중심 고도화와 Warm Technical 테마 이관은 구현·검증·배포 완료**입니다. 별도로 승인된 새 기능 과제는 없습니다.
+- 12개 챕터의 순서, 93개 슬라이드, 37개 alias, Markdown 관리, 논리식·회로 연결·계산 함수·입출력·공개 단계·라우팅을 유지합니다. 한 장의 핵심 개념과 강사의 설명 순서를 우선합니다.
+- 새 Backend/DB/LMS/UI framework를 도입하지 않습니다. 공개 산출물은 `--without-notes`로 빌드하며 내부 메모·비공개 자료·환경 파일을 포함하지 않습니다.
+
+### 완료 사항과 주요 설계 결정
+
+- 발표 기능: Quiz 12개의 문제→정답→해설 공개, 회로/Timing/SRAM 설명 9종의 전진·후진·복원, Gate/Full Adder/Setup Lab 3종, 목차/alias/전체 화면/Presenter/키보드/Reset을 구현하고 검증했습니다.
+- 확정 테마: Warm Ivory `#F7F5EF`, White panel, Dark Slate `#26343C`, Deep Teal `#086F69`, Amber 활성 경로 `#B45217`입니다. HIGH/LOW는 숫자·문자, PASS/VIOLATION은 라벨을 함께 표시합니다. 기존 Dark Navy/Cyan 요구사항은 최신 테마 요청으로 대체됐습니다.
+- 980px / 16:9 canvas, Cover 52px·Chapter 40px·Slide Title 36px·기본 본문 21px입니다. 레이아웃별 크기는 실제 화면 기준으로 조절했고 기술 설명을 삭제하지 않았습니다.
+- Noto Sans KR Variable은 **공식 Fontsource 5.3.1 전체 원본을 vendor로 보존한 npm file dependency**입니다. Registry EACCES는 이 방식으로 해결했습니다. package.json/lockfile/vendor를 함께 유지하세요. 124 WOFF2, Unicode ranges, weights 100–900, swap, fallback을 사용하며 CDN에 의존하지 않습니다. KaTeX 수학 글꼴과 monospace는 보존합니다.
+- Fontsource upstream은 `fontsource/font-files`의 `5a72889057f592bb0659629e38337359f94d53b2`입니다. 원본 135개 파일의 Git blob SHA를 검증했고 추가 출처 문서까지 vendor 총 136개 파일입니다. OFL 전문을 배포에 포함합니다.
+- 외부 SVG를 `<img>`로 표시하면 문서의 웹폰트를 공유하지 못하므로 신뢰한 저장소 SVG만 inline 렌더링합니다. helper가 ID/href/url과 CSS selector를 instance별로 한정합니다. 회로 좌표·소자·극성은 보존했습니다.
+- Mermaid는 로컬 Noto 로딩 후 label 크기를 측정합니다. `stateLabelColor`를 Dark Slate로 명시해야 합니다. 자동 파생에 맡기면 흰색 stateBkg로부터 흰 글자를 얻어 상태명이 보이지 않을 수 있습니다.
+- 기술 전제는 유지합니다: signed overflow와 unsigned carry 구분, `skew = capture − launch`, Setup max/Hold min 경로 구분, SRAM Q/QB·BL/BLB·WL 극성 보존, 교육용 개념도를 SPICE 결과로 표현하지 않습니다.
+
+### 코드 구조와 수정한 핵심 파일
+
+| 위치 | 역할과 보존할 사항 |
+| --- | --- |
+| `slides.md`, `chapters/*.md` | Cover/목차/12개 import와 본문. 테마 작업은 entry의 schema/font만 변경했고 chapter 12개는 기준과 byte 동일합니다. |
+| `styles/index.css`, `styles/fonts.css` | 의미 기반 색상 토큰, typography, 상태/focus/diagram 스타일, 공식 폰트 CSS import |
+| `components/LocalDiagram.vue`, `lib/diagram-artwork.mjs` | 저장소 SVG의 inline 렌더링·ID/CSS scope |
+| `components/SramOperation.vue` | 같은 6T artwork를 inline 재사용. 변경은 그림 embedding과 색상 범례이며 기존 상태/step/경로 조건은 보존합니다. |
+| `components/*Simulator.vue`, `GateSymbol.vue`, `FullAdderDiagram.vue`, `SetupTimeline.vue` | 기존 계산/입력과 신호·수식·진리표·시간축 표시. 테마 이관에서 계산/입력 코드는 변경하지 않았습니다. |
+| `QuizReveal.vue`, `RippleCarryDemo.vue`, `LatchWaveformDemo.vue`, `SetupWalkthrough.vue`, `HoldWalkthrough.vue`, `StageCaption.vue` | 기존 발표 단계와 시각화. components 디렉터리에 있습니다. |
+| `lib/logic.mjs`, `lib/presentation.mjs`, `tests/*.test.mjs` | 논리/산술/Timing 및 표시 geometry 계산과 12개 deterministic tests |
+| `setup/mermaid.ts`, `public/images/*.svg`, `public/favicon.svg`, `scripts/draw-waveforms.py` | Warm 다이어그램 설정·기존 SVG 8개 recolor·재생성 색상/폰트 |
+| `vendor/fontsource-variable-noto-sans-kr/`, `package.json`, `package-lock.json`, `public/licenses/noto-sans-kr-OFL.txt` | 공식 폰트·출처·의존성 정합성·공개 OFL |
+| `global-bottom.vue`, `.github/workflows/deploy.yml` | 기존 발표 Footer와 배포 구조. 테마 작업에서는 기준과 동일합니다. |
+| `AGENTS.md`, `.agents/skills/slidev-seminar/SKILL.md` | Warm Technical 지침 반영 완료. 보호된 Skill은 사용자가 제공된 파일을 복사했고 실제 반영을 확인했습니다. |
+
+상세 보고서는 [WARM_TECHNICAL_MIGRATION.md](WARM_TECHNICAL_MIGRATION.md), 재현 절차는 [browser-qa.md](browser-qa.md), 단계별 이력은 [implementation-status.md](implementation-status.md)입니다.
+
+### 검증 완료와 오류 상태
+
+- 로컬 `npm ci`, `npm test` 12/12, `check:content` 12 chapters / 93 slides / 37 aliases, `npm run build -- --base /lecture/`, `check:build -- /lecture/` 모두 PASS입니다. Lint script는 없습니다.
+- 실제 Playwright: 1920×1080 / 1366×768 / 1280×720, 모든 공개 단계 459개 화면과 수정 범위 45개 재검사, 별도 Mermaid Shadow DOM 24개 검사 PASS입니다. Gate 24 / Full Adder 8조합을 각 해상도에서, Timing ±skew/0 ns/64 corner, Quiz/Reset/Tab/Space/방향키/마우스/발표 도구를 검증했습니다.
+- Chrome CDP에서 제목 93개·한글 393자 전부·SVG/표/버튼/Mermaid의 실제 custom Noto와 수식의 KaTeX를 확인했습니다. Noto WOFF2 124개와 CSS URL 183개가 base 아래 존재하고, OFL이 포함되며, 외부 요청/404/console 오류는 0입니다.
+- 해결한 시각 오류: slide 43 sampling 주석의 경계는 font 17→16px로 수정했고, slide 56 상태명 A/B/C의 흰색 글자는 Mermaid `stateLabelColor` 지정으로 수정했습니다. 알려진 로컬 기능/시각 오류는 없습니다.
+- 미완료 검증은 **공개 사이트 UI 및 실제 교실 프로젝터**입니다. 공개 접속은 Playwright `net::ERR_NETWORK_ACCESS_DENIED`, 별도 web 도구도 접근 불가였습니다. 배포 성공을 실제 공개 UI 검증으로 바꾸어 보고하지 마세요. 동일한 차단만으로 코드를 수정하거나 반복 배포하지 않습니다.
+- `PLUGIN_TIMINGS`와 deploy-pages@v4의 Node 20→24 runner 경고는 비차단 안내였습니다. 실제 CI 실패는 없습니다. npm audit fix --force, 불필요한 major update나 workflow 변경을 시작하지 마세요.
+
+### GitHub / Supabase / Vercel 및 현재 Git 상태
+
+- Warm 배포: [9f0522d437c4562bdb1c942b970f2592c08d7fbc](https://github.com/tacona1016/lecture/commit/9f0522d437c4562bdb1c942b970f2592c08d7fbc), 162개 파일. 기존 원격 파일 40개를 보존한 fast-forward입니다.
+- 배포 결과 문서 3개: [764f9ded756764ede9aa7f4a69f97faaec445007](https://github.com/tacona1016/lecture/commit/764f9ded756764ede9aa7f4a69f97faaec445007)로 원격 반영 완료했습니다. `[skip ci]` 문서 커밋이며 앱 배포 내용은 9f0522d와 같습니다. 이번 압축 준비 직전에 원격 main이 764f9de인 것을 재확인했습니다.
+- [Actions 42460558247](https://github.com/tacona1016/lecture/actions/runs/42460558247): completed/success. Build `128668731371`, Deploy `128668846300` 모두 success입니다. CI에서도 npm ci 711 packages, tests 12/12, 93장/37 alias, build 4.51초, 산출물 검사를 통과했습니다. Deploy success 시각은 `2026-11-08T07:53:29.3522614Z`입니다.
+- 사용자 배포 승인에 따라 GitHub 연결 도구로 반영했습니다. 로컬 `.git`은 쓰기 제한으로 initial HEAD `1d4cf1be13912196bdc56d78e62c7385e9849797`에 남아 있어 이미 반영된 파일도 M/??로 보입니다. 앞선 재개 점검에서 원격 202개 파일과 로컬이 일치함을 확인했습니다(EOL 정규화 포함). reset/clean/force push로 정리하지 마세요.
+- `gh auth status`의 마지막 확인 결과는 tacona1016 token invalid입니다. 연결 GitHub 도구는 정상 동작했습니다. 인증을 임의 변경하거나 비밀값을 출력하지 않습니다. 원격 변경 시 최신 parent/tree와 예상 SHA를 검증하고 force=false를 유지합니다.
+- **이번 Context 요약 수정은 SESSION_HANDOFF.md에만 로컬 저장하며 새 Commit/Push/배포는 수행하지 않습니다.** 다음 세션에서 이 문서의 요약 추가분을 미반영 변경으로 구분하세요. 이전 배포 승인을 별개 기능·설정 변경에 자동 재사용하지 않습니다.
+- Supabase/Vercel 의존성과 `supabase/config.toml`, `.supabase`, `vercel.json`, `.vercel/project.json`은 없습니다. 이 프로젝트는 해당 서비스와 연결되지 않았고 DB/migration/Vercel 배포 변경은 없습니다. 외부 계정 전체의 리소스 상태는 미확인입니다.
+
+### 다음 세션의 정확한 순서
+
+1. 이 요약과 AGENTS.md, Warm 보고서를 읽고 cwd/브랜치/Git 상태를 확인합니다. 실제 교육 콘텐츠/화면을 수정할 때 기존 slidev-seminar 및 playwright Skill을 사용하고, 실제 Actions 실패가 있을 때만 gh-fix-ci를 적용합니다.
+2. 원격 main을 read-only로 조회해 764f9de 이후 변경이 있는지 확인합니다. 로컬 initial HEAD로 미반영 범위를 판단하지 말고 tree/파일별 SHA로 대조합니다. 이번 로컬 인수인계 요약은 보존합니다.
+3. 네트워크가 허용된 환경에서 공개 사이트의 Warm 배경/폰트, Start/목차 12개, chapter alias 직접 접근·새로고침, Quiz/실습, 콘솔/404를 확인합니다. 네트워크 차단이 유지되면 미검증으로 남기며 성공한 배포를 반복하지 않습니다.
+4. 공개 화면이나 새 요청에서 실제 문제가 발견된 경우에만 범위를 정해 수정하고 필요한 테스트를 재실행합니다. 새 checkout/의존성 변경은 `npm ci`, 코드 변경 후 `npm test`, `npm run check:content`, `npm run build -- --base /lecture/`, `npm run check:build -- /lecture/`를 사용합니다. 로컬 preview는 `npm run preview -- --base /lecture/ --port 4181`입니다.
+5. 미지정 기능을 새로 개발하지 않습니다. 실제 프로젝터 확인은 별도 환경이 필요합니다. 새 원격 반영은 해당 작업의 승인 범위를 먼저 확인합니다.
+
+검증 artifact는 ignored output에 있습니다: `warm-theme-baseline/manifest.json`, `warm-validation.json`, `warm-theme-deployment.json`, `warm-current-tree.json`, `warm-ci-build.log`, `warm-ci-deploy.log`, `playwright/warm-before-*.png`, `warm-after-*.png`, `warm-audit-verified.json` 등입니다. 새 checkout에서 없는 것은 정상일 수 있습니다. 현재 테스트 브라우저 warm은 닫았습니다. Windows Playwright 설정은 `output/playwright/repair.config.json`이며 CLI 사용 시 `PWTEST_DAEMON_SESSION_DIR=C:/lecture/output/playwright/daemon`, `PWTEST_SERVER_REGISTRY=C:/lecture/output/playwright/registry`, `PLAYWRIGHT_BROWSERS_PATH=C:/lecture/output/playwright/browsers`를 사용했습니다. 실행 기록과 이번에 실제 재실행한 검사는 구분해 보고하세요.
+
 ## 최신 상태: Warm Technical migration (2026-11-08)
 
 새 요청에 따라 테마를 **Warm Technical / Warm Ivory / Deep Teal / Noto Sans KR Variable**로 변경했습니다. 사용자가 이번 migration의 배포를 명시 승인했고, **main 반영 및 GitHub Actions Build/Deploy가 모두 성공**했습니다. 아래 b73e882/15badfda 이력은 이전 기능/정리 버전입니다.

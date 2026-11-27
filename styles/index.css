@@ -16,6 +16,10 @@
   --danger: #AF3434;
   --font-sans: 'Noto Sans KR Variable', 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, sans-serif;
   --font-mono: Consolas, ui-monospace, monospace;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
   --slidev-theme-primary: #086F69;
   --slidev-controls-foreground: #26343C;
   --slidev-controls-background: #FFFFFF;
@@ -220,3 +224,66 @@ html, body, #app { background: var(--bg); color: var(--text); font-family: var(-
 .current-truth-row { color: var(--accent); background: var(--surface-alt); box-shadow: inset 3px 0 var(--signal-active); }
 .diagram > svg { display: block; width: 100%; height: auto; max-height: inherit; }
 .svg-label, .svg-value, .axis-label { font-family: var(--font-mono) !important; }
+
+/* DeviceBook-informed presentation patterns; see docs/design-reference.md.
+   Semantic colors, circuit geometry and calculation/state code stay unchanged. */
+.cover-purpose { color: var(--text); font-size: 21px; line-height: 1.5; margin: 0 0 24px !important; }
+.seminar-cover .subtitle { margin-bottom: 18px; }
+.cover-note { border-top: 1px solid var(--border); padding-top: 14px; }
+.contents-intro { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-2); color: var(--accent); font-weight: 600; }
+.contents-intro span { color: var(--muted); font-size: 13px; font-weight: 400; }
+.toc-card { align-items: flex-start; border-radius: 8px; }
+.toc-card b { min-width: 31px; font-size: 19px; line-height: 31px; text-align: center; border-radius: 5px; background: var(--surface-alt); font-weight: 700; }
+.toc-card:hover, .toc-card:focus-visible { border-color: var(--accent) !important; background: var(--surface-alt); }
+.chapter-opening .chapter-lead { color: var(--text); border-left: 3px solid var(--accent); padding-left: var(--space-2); }
+.chapter-opening .objectives { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 20px; margin-top: 18px; }
+.chapter-opening .objectives ul { margin: 6px 0; }
+.slidev-layout .diagram { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.concept-question { color: var(--muted); font-size: 19px; margin-bottom: 10px !important; }
+.formula-panel { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 6px; padding: 1px var(--space-2); margin: 12px 0; }
+.formula-panel .katex-display { margin: 10px 0; }
+.equivalence-summary { display: grid; grid-template-columns: 1.5fr 1fr; align-items: center; gap: var(--space-3); }
+.equivalence-summary .concept-question { margin: 0 !important; }
+.equivalence-summary .formula-panel { margin: 2px 0; }
+.equivalence-summary + .diagram { margin: 8px auto; }
+.equivalence-summary ~ table td, .equivalence-summary ~ table th { padding-top: 4px; padding-bottom: 4px; }
+.design-implication { color: var(--muted); font-size: 17px; line-height: 1.4; border-top: 1px solid var(--border); padding-top: 8px; }
+.design-implication b { color: var(--accent); margin-right: 8px; font-size: 15px; }
+.map-example { display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--space-3); align-items: center; }
+.map-grid { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0 8px; }
+.map-grid table { text-align: center; }
+.map-grid td { font: 18px var(--font-mono); height: 39px; }
+.map-grid tbody tr:nth-child(1) td:nth-child(2), .map-grid tbody tr:nth-child(1) td:nth-child(5),
+.map-grid tbody tr:nth-child(4) td:nth-child(2), .map-grid tbody tr:nth-child(4) td:nth-child(5) { background: var(--surface-alt); color: var(--accent); font-weight: 700; }
+.map-grid tbody tr:nth-child(2) td:nth-child(3), .map-grid tbody tr:nth-child(2) td:nth-child(4),
+.map-grid tbody tr:nth-child(3) td:nth-child(3), .map-grid tbody tr:nth-child(3) td:nth-child(4) { background: var(--surface-alt); border-bottom-color: var(--signal-active); color: var(--text); font-weight: 700; }
+.engineering-viz > .presenter-diagram { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stage-caption { border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 6px; }
+.model-note { padding-left: 12px; border-left: 2px solid var(--border); }
+.map-reading { display: grid; gap: var(--space-2); font-size: 18px; }
+.group-reading { border-left: 3px solid var(--accent); padding-left: 14px; }
+.group-reading:last-child { border-left-color: var(--signal-active); }
+.group-reading > b { color: var(--accent); font-size: 16px; }
+.group-reading p { margin: 5px 0; }
+.learning-prompt { display: grid; grid-template-columns: 1.8fr 1fr; gap: var(--space-2); align-items: center; min-height: 42px; padding: 8px 14px; margin: 0 0 10px; border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 6px; background: var(--surface-alt); }
+.learning-question { display: flex; align-items: baseline; gap: 12px; font-size: 18px; line-height: 1.4; }
+.learning-question p { margin: 0; }
+.activity-label { display: block; flex-shrink: 0; font-size: 11px; font-weight: 700; letter-spacing: .13em; color: var(--accent); }
+.learning-answer { color: var(--accent); font-size: 17px; font-weight: 600; line-height: 1.4; border-left: 1px solid var(--border); padding-left: 14px; }
+.lab-slide .lab { padding: 10px 18px; }
+.lab-slide .lab-controls { margin: 2px 0 7px; }
+.lab-slide .gate-symbol { max-height: 140px; }
+.lab-slide .full-adder-diagram { height: 126px; }
+.lab-slide .setup-lab .setup-timeline { height: 142px; }
+.lab-insight { color: var(--text); font-size: 16px; line-height: 1.4; margin: 7px 0 0 !important; }
+.lab-insight b, .lab .hint b { color: var(--accent); font-size: 12px; letter-spacing: .08em; margin-right: 6px; }
+.lab-slide .lab .hint { font-size: 15px; margin-top: 6px; }
+.setup-lab .lab-result { padding: 4px 0; gap: 16px; }
+.setup-lab .timing-readout { margin: 0 0 0 auto; display: flex; gap: 12px; font-size: 15px; }
+.lab-slide .setup-lab { padding-top: 9px; padding-bottom: 9px; }
+.lab-slide .lab-insight { line-height: 1.4; }
+.setup-lab .timing-identity { color: var(--muted); }
+.setup-lab .lab-insight { margin-top: 4px !important; }
+.lab-slide .setup-lab .hint { margin-top: 4px; }
+.quiz-questions { border-top: 1px solid var(--border); padding-top: 12px; }
+.quiz-answer, .quiz-explanation { border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }

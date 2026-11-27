@@ -16,6 +16,16 @@
 - `.github/workflows/deploy.yml`: deterministic build and official GitHub Pages deployment.
 - `.agents/skills/slidev-seminar/SKILL.md`: domain-specific authoring/review workflow. Invoke `$slidev-seminar` when writing, revising, or verifying teaching slides, equations, diagrams, or simulations.
 
+## Presentation Design Reference
+- The primary design reference is DeviceBook, https://semi.euiyun.com/device/. Consult `docs/design-reference.md` for the project's durable design rules, verified observations, and QA checklist before creating or revising any slide or teaching component.
+- Reference its design language, educational structure, and interactive learning patterns. Independently implement these ideas; do not copy external HTML, CSS, JavaScript, SVG, illustrations, or prose.
+- Preserve Slidev's 980px, 16:9 **presenter-first** format, Warm Technical semantic colors, locally bundled Noto Sans KR, and KaTeX math fonts. Do not turn the course into a scrolling textbook.
+- Prefer **Concept → Diagram → Equation → Interactive → Design Implication → Quiz** across a chapter. Each slide carries one principal learning message; select Concept, Diagram, Equation, Comparison, Interactive, Predict, Challenge, or Quiz as its primary pattern.
+- Prioritize visually accurate circuits, waveforms, equations, labels, units, and stated model assumptions. Show input → visual change → numerical result → causal interpretation. Use Predict to ask before revealing; use Challenge to set a measurable goal using existing labs.
+- Reuse `styles/index.css`, common panels, diagram framing, `LearningPrompt`, and `QuizReveal` for all new chapters and components. Use the spacing/type scales in the guide rather than adding unrelated local styles.
+- Actual Playwright presentation QA is required for slide/design changes: Before/After representative screens, all slides and reveal states at 1920×1080, 1366×768, and 1280×720; verify fonts, clipping/overlap, contrast, math/SVG/Mermaid, keyboard/reverse navigation, labs, console/network, and `/lecture/` paths. If an environment restriction prevents a check, record it explicitly and retain it as incomplete.
+- External-site CSS metrics must not be invented. Separate observed public content from locally designed presentation rules. Preserve the guide when the reference site changes; update its design baseline only when the user explicitly requests a design change.
+
 ## Canonical 12-chapter order
 1. Number Systems & Data Representation
 2. Boolean Algebra & Logic Gates

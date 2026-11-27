@@ -1,11 +1,21 @@
 ---
 name: slidev-seminar
-description: Create, revise, review, and test Slidev Markdown lectures, logic diagrams, mathematical explanations, and small Vue interactive demos for the Logic Design Seminar (digital logic, adders, FSM, timing, CDC, and SRAM). Use for course authoring, correctness checks, lecture navigation, and slide visual QA. Do not use for unrelated projects or GitHub Actions-only failures.
+description: Create, revise, review, and test Slidev lectures, equations, logic diagrams, and small Vue demos for the Logic Design Seminar using the DeviceBook-informed Warm Technical presentation design guide. Use for new or revised slides/components, Predict/Challenge/Quiz activities, engineering accuracy, navigation, and real browser visual QA. Do not use for unrelated projects or GitHub Actions-only failures.
 ---
 
 # Slidev Seminar — authoring and review workflow
 
 Work within the repository's `AGENTS.md`. This skill supplies reusable **course-content and presentation QA** guidance; it does not replace the installed `$playwright` or `$gh-fix-ci` skills.
+
+## Presentation design workflow (all new and revised slides/components)
+1. **Read Design Rules:** Read `AGENTS.md`, `docs/design-reference.md`, and existing shared components/styles. DeviceBook (https://semi.euiyun.com/device/) is the primary reference for general design and teaching patterns; distinguish verified observations from local design choices. Never copy external code, assets, or prose.
+2. **Select Slide Pattern:** Choose Concept, Diagram, Equation, Comparison, Interactive, Predict, Challenge, or Quiz. Arrange the chapter as Concept → Diagram → Equation → Interactive → Design Implication → Quiz without putting every element on one slide. Use one principal message per slide.
+3. **Apply Design System:** Keep 980px/16:9 presenter-first Slidev, Warm Technical semantic tokens, locally bundled Noto Sans KR, KaTeX fonts, shared Card/Panel/diagram styles, and documented spacing/type scales. Reuse `LearningPrompt` for prediction/goal headers and `QuizReveal` for question → answer → explanation. Preserve existing signal polarity, routes, calculation/state logic, and technical checks below.
+4. **Verify Engineering Accuracy:** Check every equation, truth-table row, circuit connection, unit, assumption, and simulator output. Separate illustrative logical/phase models from quantitative SPICE/STA claims.
+5. **Validate Presentation:** Use installed `$playwright` on the actual built site at 1920×1080, 1366×768, and 1280×720. Capture representative Before/After screens; inspect every slide/reveal for clipping/overlap, equations, diagrams, contrast, fonts, forward/reverse/keyboard behavior, labs, console/network errors, and `/lecture/` paths. Run `npm ci`, `npm test`, `npm run check:content`, `npm run build -- --base /lecture/`, and `npm run check:build -- /lecture/`. Record blocked checks as incomplete.
+6. **Report:** List completed slides, changed design/components, preserved technical behavior, evidence and outcomes. Update `docs/implementation-status.md` at checkpoints with remaining work and exact resume point. Do not claim deployment or unperformed checks succeeded.
+
+The guide is a persistent baseline even if the reference changes. Update it only for an explicit user design request. Preserve all technical verification rules below.
 
 ## 1. Inspect before editing
 - Read `AGENTS.md`, `slides.md`, relevant `chapters/*.md`, `components/`, styles, `package.json`, and Git status. Identify existing course conventions and live route aliases.

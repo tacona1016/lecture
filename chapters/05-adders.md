@@ -76,14 +76,22 @@ $$
 
 ---
 routeAlias: lab-adder
+clicks: 2
 class: lab-slide
 ---
 
 # Full Adder Simulator
 
-입력 3개를 토글하여 이전 진리표의 모든 행을 재현하세요.
+<LearningPrompt :step="$clicks">
 
-<FullAdderSimulator />
+A=B=Cin=1이면 Sum과 Cout은 무엇인가요?
+
+<template #answer>Sum = 1 · Cout = 1</template>
+</LearningPrompt>
+
+<div v-click="1" :inert="$clicks < 1" :aria-hidden="$clicks < 1">
+<FullAdderSimulator :step="$clicks" />
+</div>
 
 ---
 routeAlias: op-ripple

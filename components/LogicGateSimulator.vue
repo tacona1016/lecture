@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { gates, logicGate } from '../lib/logic.mjs'
+defineProps({ step: { type: Number, default: 2 } })
 const selected = ref('AND'), a = ref(0), b = ref(0)
 const y = computed(() => logicGate(selected.value, a.value, b.value))
 function reset() { selected.value = 'AND'; a.value = 0; b.value = 0 }
@@ -23,6 +24,7 @@ function reset() { selected.value = 'AND'; a.value = 0; b.value = 0 }
       <tbody><tr v-for="n in [0, 1, 2, 3]" :key="n" :class="{ 'current-truth-row': a === (n >> 1) && b === (n & 1) }"><td>{{ n >> 1 }}</td><td>{{ n & 1 }}</td><td>{{ logicGate(selected, n >> 1, n & 1) }}</td></tr></tbody>
     </table>
     </div>
-    <p class="hint">이상적인 2입력 조합논리입니다. +는 OR, bubble은 반전입니다. Tab → Space로 입력을 바꾸세요.</p>
+    <p class="lab-insight" :class="{ pending: step < 2 }" :aria-hidden="step < 2"><b>WHY</b> XOR는 서로 다를 때만 1입니다. A=B=1에서 OR와 비교하세요.</p>
+    <p class="hint"><b>MODEL</b> 이상적인 2입력 조합논리입니다. +는 OR, bubble은 반전입니다. Tab → Space로 입력을 바꾸세요.</p>
   </section>
 </template>

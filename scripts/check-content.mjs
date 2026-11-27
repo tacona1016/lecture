@@ -37,6 +37,13 @@ for (const [i, file] of files.entries()) {
   }
   for (const [, asset] of source.matchAll(/<LocalDiagram src="([^"]+)"/g)) await access(`public/${asset}`)
   const labs = [...source.matchAll(/^routeAlias: (lab-\S+)$/gm)].map(m => m[1])
+  for (const alias of labs) {
+    const slide = parsed.find(s => s.frontmatter.routeAlias === alias)
+    assert.equal(slide.frontmatter.clicks, 2, `${file}: ${alias} must preserve the two-step Predict/Challenge flow`)
+    assert(slide.content.includes('<LearningPrompt') && slide.content.includes(':step="$clicks"'), `${alias}: shared prediction/goal prompt`)
+    assert(slide.content.includes('<template #answer>'), `${alias}: first reveal must include an answer or measurable goal`)
+    assert(slide.content.includes('v-click="1"') && slide.content.includes(':inert="$clicks < 1"') && slide.content.includes(':aria-hidden="$clicks < 1"'), `${alias}: unrevealed controls must remain hidden and outside keyboard focus`)
+  }
   report.push({ file, alias: `ch${number}`, first, count: slideCount, labs })
   first += slideCount
 }

@@ -1,5 +1,20 @@
 # Implementation status
 
+## DeviceBook design reference — 2026-11-27 (현재 작업)
+
+- 기준: 기존 202개 파일을 `output/devicebook-baseline/manifest.json` 및 사본으로 보존했습니다. 기존 `.git` HEAD가 오래된 상태이므로 기존 M/??를 이번 변경으로 간주하지 않습니다. 로컬 검증 후 2026-11-27 사용자가 이번 변경의 Commit·main 반영·원격 배포를 명시 승인했습니다.
+- Phase A 완료: DeviceBook 홈/Crystal/MOSFET 공개 문서 분석. 실제 Chrome은 세 URL 모두 ERR_NETWORK_ACCESS_DENIED로 차단됐고, 원본 CSS 수치·실행 UI는 미검증으로 구분했습니다. 기존 로컬 대표 39개 Before 화면을 3해상도로 캡처했습니다.
+- Phase B 구현: AGENTS에 Presentation Design Reference 추가, `docs/design-reference.md` 작성, 기존 Skill의 description/6단계 workflow 확장. 보호된 Skill은 준비한 파일을 사용자가 복사했고 실제 내용 일치를 확인했습니다. 기존 기술 검증 규칙은 보존했습니다.
+- Phase C 구현: 공통 간격·시각 계층·수식/회로/목표 패널, Cover/Contents/12개 chapter opening, Boolean/K-map/Timing 대표 레이아웃 개선. 기존 Adder/SRAM 경로·상태는 공통 프레임과 모델 한계 구분을 적용했습니다.
+- Phase D 구현: 세 Lab에 Predict 또는 Challenge→정답/실습→WHY 2단계, 공유 LearningPrompt, 숨김 제어 inert/aria-hidden. 순수 계산·입력 상태·기존 Quiz와 회로 단계는 보존했습니다.
+- Phase E 완료: npm ci(711), test(12/12), check:content(12/93/37), `/lecture/` production build 및 check:build(17 entry refs/SPA fallback) 모두 PASS. 초기 Boolean/Full Adder/Timing 간섭은 레이아웃으로 해결했습니다.
+- 실제 전체 QA 완료: 93장/모든 공개 단계 × 1920×1080, 1366×768, 1280×720 = 477화면 PASS. 최종 clipping/주요 영역 overlap/contrast/math/SVG/Mermaid/console/404/외부 요청 오류 0. Gate 24 / FA 8 조합을 각 해상도에서 확인했고 Timing 64 corner/±skew/0 ns/Reset, 새 Predict/Challenge와 기존 Quiz/operation/목차/alias/전체 화면/Presenter도 PASS입니다.
+- 폰트: CDP 제목 93개·한글 396종 및 SVG/표/버튼/Mermaid custom Noto, KaTeX_Math 보존. WOFF2 124개/CSS URL 183개/로컬 base/OFL PASS. 공통 규칙·수식·순수 계산/입력 script·SVG 회로·기존 route/Quiz/operation·기존 dependency/workflow는 보존 검사를 통과했습니다.
+- 검토 자료: [devicebook-review.md](devicebook-review.md), [design-reference.md](design-reference.md), `output/devicebook-validation.json`, [Before/After 비교](../output/playwright/devicebook-comparison.html).
+- 마지막 검토: Full Adder WHY에 예측 조건 111을 명시해 현재 입력과 혼동하지 않도록 했습니다. production build/check:build 및 해당 9화면(3단계 × 3해상도) 재검사 PASS이며 최종 JSON/PNG에 반영했습니다.
+- 남은 항목: 원본 DeviceBook 실행 UI와 실제 강의실 프로젝터 미검증. 이번 변경의 새 Commit/Push/배포는 수행하지 않았습니다. 원격 main은 2026-11-27 조회에서 764f9ded 그대로입니다.
+- 정확한 재개 지점: 로컬 구현/검증은 완료됐으므로 반복 개발하지 않습니다. 사용자가 이번 변경의 배포를 명시 승인하면 최신 원격 main/tree와 이번 baseline의 변경 파일만 대조하고 정상 fast-forward 반영 후 Actions Build/Deploy 및 공개 UI를 확인합니다. 기존 `.git` initial HEAD를 근거로 reset/clean하거나 전체 M/??를 다시 반영하지 않습니다.
+
 ## Warm Technical migration — 2026-11-08 main 반영 / Build·Deploy 성공
 
 - 기준: 현재 93장, 기존 미커밋/기반 변경을 포함한 57개 파일을 `output/warm-theme-baseline/`에 SHA-256과 함께 보존했습니다. 로컬 검증 보고 후 사용자가 이번 테마 배포를 명시 승인했습니다.

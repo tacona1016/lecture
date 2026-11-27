@@ -20,9 +20,10 @@ fonts:
 
 <div class="seminar-cover">
 <div>
-  <div class="eyebrow">A circuit-first learning journey</div>
+  <div class="eyebrow">A circuit-first seminar · 12 chapters</div>
   <h1>Logic Design<br>Fundamentals</h1>
   <p class="subtitle">Digital Logic to SRAM</p>
+  <p class="cover-purpose">회로를 읽고, 동작을 예측하고,<br>설계 판단으로 연결합니다.</p>
   <Link to="toc" class="start-link">Start →</Link>
   <p class="cover-note">12 Chapters · 3 Interactive Labs<br>학부 고학년 및 주니어 디지털 설계 엔지니어를 위한 과정입니다.</p>
 </div>
@@ -35,7 +36,7 @@ routeAlias: toc
 
 # Course Contents
 
-<p class="small">챕터를 선택하세요. ← / → 키로 이동하며, 실습에서는 Tab으로 조작합니다.</p>
+<p class="small contents-intro">Bits → Logic → State → Timing → Memory <span>← / → 이동 · 실습은 Tab으로 조작</span></p>
 
 <nav class="toc-grid" aria-label="Course chapters">
   <Link to="ch01" class="toc-card"><b>01</b><span>Number Systems &amp;<br>Data Representation<small>BITS · SIGNED VALUES</small></span></Link>

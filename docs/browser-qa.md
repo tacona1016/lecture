@@ -1,5 +1,16 @@
 # Browser QA — Playwright CLI
 
+## DeviceBook design adoption — 2026-11-27
+
+- 상세 결과: [devicebook-review.md](devicebook-review.md), 영구 기준: [design-reference.md](design-reference.md).
+- 실제 Chrome/Playwright production preview `http://127.0.0.1:4181/lecture/`: 93장, 모든 공개 상태 × 3해상도, 총 477화면 PASS. 최종 clipping/주요 영역 겹침/contrast/math/SVG/Mermaid/console/404/외부 요청 오류 0.
+- 각 해상도 Gate 24 / FA 8, Quiz 12, ±skew/0 ns/음수 slack/6 sliders/Reset, 64 timing corners, 기존 operation 9종 복원, 12 TOC/alias reload/전체 화면/Presenter PASS.
+- 새 Predict/Challenge 0→1→2→1→0, 초기 inert/Tab 차단, 입력 유지/WHY 복원, 위반→0 ns PASS 달성 PASS.
+- CDP 제목 93개와 한글 396종, SVG/표/버튼/Mermaid custom Noto, KaTeX_Math 보존. WOFF2 124/CSS URL 183개 로컬 base/OFL 검사 PASS.
+- Before 39개, After 477개: `output/playwright/devicebook-{before,after}-*.png`. 마지막 Full Adder WHY의 조건 명시 후 9화면을 재검사해 통과했습니다. [비교 HTML](../output/playwright/devicebook-comparison.html), `output/devicebook-validation.json`, `output/playwright/devicebook-audit-verified.json`에 최종 결과를 반영했습니다.
+- 기존 CLI 방식 사용. workspace daemon/registry/browser 경로와 repair.config.json, `playwright-cli.cmd -s=deviceqa run-code --filename output/playwright/devicebook-audit-1920.cjs` (1366/1280 별도 파일). 세부 검사는 `devicebook-{behavior,learning,stages,navigation,access,font-coverage,mermaid,map,typography}.cjs`. 재실행 전 최신 production build를 준비합니다.
+- 참조 사이트 세 URL의 실제 browser 접근은 ERR_NETWORK_ACCESS_DENIED였습니다. 공개 문서만 확인했으며 원본 실행 UI는 미검증입니다. 이번 변경의 원격 배포도 수행하지 않았습니다.
+
 실제 Slidev production build를 대상으로 실행합니다. SVG 단독 렌더링은 전체 슬라이드 검증을 대신하지 않습니다.
 스크린샷·JSON 결과는 `output/playwright/`에 저장하며 Git에는 포함하지 않습니다.
 
