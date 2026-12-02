@@ -1,9 +1,16 @@
 # Session Handoff
 
-## 2026-12-03 · 운영 배포 승인 후 진행 중
+## 2026-12-03 · 운영 배포 완료
 
-사용자가 이번 Monorepo·Dynamic Personal Intro 변경의 운영 반영을 승인했습니다. 대상은 tacona1016/lecture main이며 기준 원격은 5c3fe173입니다. 연결된 GitHub 도구로 커밋·fast-forward 반영 후 Actions Build/Deploy와 공개 페이지를 확인합니다. [배포 기록](DEPLOYMENT_2026-12-03.md)에서 결과를 갱신합니다. 아래의 미배포 상태는 승인 전 작업 이력입니다.
+사용자가 승인한 Monorepo와 Dynamic Personal Intro를 main에 반영했습니다. 배포 커밋은 cbbea1fcc8f3800d443299269fb1206651558f79입니다. [Actions Run 46972017449](https://github.com/tacona1016/lecture/actions/runs/46972017449)에서 Build와 Deploy가 모두 성공했고, Pages 배포 서비스의 Reported success를 확인했습니다.
 
+- 포털은 https://tacona1016.github.io/lecture/ 입니다.
+- Logic은 https://tacona1016.github.io/lecture/logic/ 입니다.
+- 자기소개는 https://tacona1016.github.io/lecture/let-me-introduce/ 입니다.
+- 원격에서 설치·테스트·콘텐츠·통합 빌드·자산461개 검사가 통과했습니다. Logic93장과 Intro9장을 하나의 Pages artifact로 배포했습니다.
+- 공개 브라우저 접속은 이 실행 환경의 ERR_NETWORK_ACCESS_DENIED로 차단되었습니다. 실제 운영 UI의 직접 검증은 미완료이며, 위의 배포 성공과 구분합니다. 로컬 Playwright84화면 검증은 완료했습니다.
+- 로컬 .git은 읽기 전용이어서 연결된 GitHub 도구로 검토한 파일258개를 커밋했습니다. force 없이 기존 원격 main의 자식 커밋으로 반영했습니다. 로컬 HEAD와 작업 트리는 보존했습니다. 추가로 설치된 사용자 Skill 파일은 이번 배포 커밋에 포함하지 않았습니다.
+- 결과 기록은 [운영 배포 문서](DEPLOYMENT_2026-12-03.md)와 로컬 output/production-ci-evidence.json, production-tree-verification.json입니다. 다음 작업은 실제 개인 내용·사진 편집 요청 또는 공개 사이트 검증입니다.
 
 ## 2026-12-02 · Dynamic Personal Intro (최신)
 

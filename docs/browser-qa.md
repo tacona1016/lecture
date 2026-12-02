@@ -1,5 +1,10 @@
 # Browser QA — Playwright CLI
 
+## 운영 배포 확인 · 2026-12-03
+
+[Actions Run 46972017449](https://github.com/tacona1016/lecture/actions/runs/46972017449)의 Build/Deploy와 Pages 서비스 배포 성공을 확인했습니다. 공개 포털·Logic·Intro URL은 실제 Chrome과 웹 도구에서 접속을 시도했으나 실행 환경의 ERR_NETWORK_ACCESS_DENIED로 차단됐습니다. 운영 UI 검증은 미완료입니다. 원시 결과와 접근 오류 화면은 output/playwright/production-live.txt 및 production-*-access.png에 보관했습니다. 아래 Dynamic QA는 로컬 통합 산출물 검증 기록입니다.
+
+
 ## Dynamic Personal Intro · 2026-12-02
 
 Before 15화면을 보관하고 새 9장을 /lecture/let-me-introduce/에서 검증했습니다. Claude Artifact는 Chrome에서 ERR_NETWORK_ACCESS_DENIED였습니다.
