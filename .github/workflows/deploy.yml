@@ -32,14 +32,14 @@ jobs:
       - name: Resolve GitHub Pages base
         id: base
         run: echo "path=$(node scripts/pages-base.mjs)" >> "$GITHUB_OUTPUT"
-      - name: Build public static SPA without notes
+      - name: Build portal and all lecture workspaces without notes
         env:
           BASE_PATH: ${{ steps.base.outputs.path }}
         run: npm run build -- --base "$BASE_PATH"
-      - name: Verify static assets under Pages base
+      - name: Verify integrated site and scoped lecture assets
         env:
           BASE_PATH: ${{ steps.base.outputs.path }}
-        run: npm run check:build -- "$BASE_PATH"
+        run: npm run check:site -- --base "$BASE_PATH"
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:

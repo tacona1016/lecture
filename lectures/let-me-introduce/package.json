@@ -1,0 +1,23 @@
+{
+  "name": "@lecture/let-me-introduce",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": { "node": ">=22.22.0" },
+  "scripts": {
+    "dev": "slidev",
+    "build": "node ../../scripts/build-lecture.mjs --without-notes",
+    "preview": "node ../../scripts/preview.mjs --root dist --base /lecture/let-me-introduce/",
+    "test": "node scripts/check-content.mjs",
+    "check:content": "node scripts/check-content.mjs",
+    "check:build": "node ../../scripts/check-lecture-build.mjs"
+  },
+  "devDependencies": {
+    "@slidev/cli": "53.1.0",
+    "@slidev/theme-default": "0.25.0",
+    "vue": "3.5.22"
+  },
+  "dependencies": {
+    "@fontsource-variable/noto-sans-kr": "file:../../vendor/fontsource-variable-noto-sans-kr"
+  }
+}

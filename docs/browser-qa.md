@@ -1,5 +1,52 @@
 # Browser QA — Playwright CLI
 
+## Dynamic Personal Intro · 2026-12-02
+
+Before 15화면을 보관하고 새 9장을 /lecture/let-me-introduce/에서 검증했습니다. Claude Artifact는 Chrome에서 ERR_NETWORK_ACCESS_DENIED였습니다.
+
+- 1920×1080, 1366×768, 1280×720에서 30개 상태와 초기·중간·완료 84개 캡처를 검사했습니다. 실제 Noto 75개 표본, 한글 45개 표본, 이미지 10개 경로가 정상입니다.
+- 타임라인 선택·Reset, 취미·가족 사진 확대·닫기·초점 복원, 관심사 키보드 선택, 철학 전진·후진, 빠른 탐색과 재진입, Presenter·전체 화면·동작 줄이기를 확인했습니다. 390px에서는 첫 화면 접근과 가로 넘침을 확인했습니다.
+- 잘림·주요 겹침·텍스트 대비·이미지 오류·콘솔·Promise 거절·404·외부 자산·base 이탈 문제는 0건입니다. 반복 탐색 세 주기에서 이벤트 리스너 수가 동일했습니다.
+- 별도 RAF 계측은 첫 로드 1초 동안 14회, 이후 안정화 표본 5개에서 각각 0회였습니다. actions 결과의 inlineRAF null은 QA 초기화 오류이므로 별도 dynamic-idle.json을 기준으로 합니다.
+- Headless Chrome의 짧은 탐색 표본에서 프레임 간격 p95는 17ms, 50ms 초과 표본은 0개였습니다. 메인 스레드 작업 표본은 활성95ms·정지16ms입니다.
+- 첫 화면 검토에서 철학의 배경 도형과 글자 겹침을 보정하고 경력 카드 강조를 개선했습니다. 그 수정 이후 빌드와 전체 검사를 수행했습니다.
+- 원시 결과는 output/playwright/dynamic-{screens,actions,idle}.json, 요약은 dynamic-qa-summary.json입니다. [최종 장면 모음](../output/playwright/dynamic-overview.png)과 [모션 GIF](../output/playwright/dynamic-motion.gif), [편집 안내](DYNAMIC_PERSONAL_INTRO.md)를 참고하세요.
+- 운영 사이트의 이번 개편은 배포 후 검증할 항목입니다.
+
+## Cinematic Intro · 2026-12-02
+
+통합 dist를 strict preview의 `/lecture/`에서 열고 실제 Chromium으로 검사했습니다. 포털의 Intro 카드를 키보드로 열어 1920×1080, 1366×768, 1280×720에서 각각 9장의 alias에 직접 진입하고 새로고침했습니다. 장면당 진입·중간·정지 상태를 캡처했습니다. CDP로 진입 모션의 재생 속도를 낮춰 초기 프레임을 관찰한 뒤 원속도로 중간·최종 상태를 확인했습니다.
+
+- 최종 81개 캡처에서 제목과 조작부의 캔버스 이탈, 깨진 이미지, 콘솔 오류, 실패 응답, 외부 자산 요청이 없었습니다. 제목의 실제 Noto 웹폰트를 확인했습니다. 첫 검토 뒤 어두운 장면의 조형 하단 대비와 글자 순차 진입을 개선했습니다.
+- 클릭·Space·Enter·방향키·Esc, 카드 상세 닫기 후 초점 복원, 노드 선택, 목표 단계 전진·후진, 모션 중 연속 방향키 이탈과 재진입, 전체 화면, Presenter 및 동작 줄이기 모드를 확인했습니다. 모바일은 390×844에서 첫 화면 진입과 가로 스크롤 유무를 확인했습니다.
+- 활성 장면이 정지한 뒤 측정한 CSS 애니메이션 수는 0이었습니다. 세 번의 탐색 주기에서 window/document 이벤트 리스너 수가 증가하지 않았습니다. 1366×768 headless Chrome 탐색 표본의 프레임 간격 p95는 17ms였고 50ms를 넘은 표본은 0개였습니다. 이 수치는 해당 브라우저와 짧은 탐색 구간에서의 측정입니다.
+- 브라우저 응답에만 임시 QA 데이터를 넣어 긴 목록의 다음 페이지, 소개·연락처 출력, 갤러리 이미지의 강의 base를 검증했습니다. 통합 빌드에서 기존 Logic Gate 실습도 조작했습니다.
+- 로컬 증거는 `output/playwright/cinematic-{screens,actions}.json`, `cinematic-authoring.txt`, `cinematic-*-{entry,mid,settled}.png`입니다. [장면 모음](../output/playwright/cinematic-overview.png) · [실제 화면 GIF](../output/playwright/cinematic-motion.gif)
+
+## Let Me Introduce — 2026-12-01 (최신 추가 프로젝트)
+
+- Root npm ci/test/check:content/build/check:site PASS. 통합 artifact는 portal + Logic + Intro, 461개 HTML/CSS 참조를 포함합니다. 기본 preview는4173이며 이번 실제 검증은 npm run preview -- --port 4193에 해당하는 strict server를 사용했습니다. 주소: http://127.0.0.1:4193/lecture/ , /lecture/logic/#/1 , /lecture/let-me-introduce/#/1.
+- 1920×1080 /1366×768 /1280×720에서 Intro6장×3=18화면/alias18새로고침 PASS. 표지 텍스트는 Let Me Introduce만, 빈5장은 각 layout childElementCount=0입니다. placeholder/개인 정보/Logic footer·컴포넌트가 없습니다.
+- Portal2개 실제 카드/Intro 링크/키보드 Enter, 좌우 전진·후진, 전체 화면 shortcut, Presenter route, 실제 custom Noto CDP 및 한글 subset load PASS. 표지52px/980canvas/16:9 설정, Warm Ivory/Dark Slate/Teal, clipping/overflow0을 확인했습니다. 대표 PNG도 실제로 열어 검토했습니다.
+- 기존 Logic53소스 byte 동일 상태에서 통합 산출물을 다시 검증했습니다. 93장/모든 reveal ×3해상도477화면 PASS; clipping/주요겹침/contrast/KaTeX/SVG/Mermaid/깨진이미지/중복SVG ID0, 역방향 복원 PASS, 제목93개 실제custom Noto PASS.
+- Gate24/FullAdder8/Quiz12 각3해상도, Timing6슬라이더·키보드·±skew·0ns·음수slack·Reset·64corner PASS. 콘솔 오류/네트워크404/실패/외부요청0이며 Intro의 다른강의 자산참조0입니다.
+- CLI 재실행 예: playwright-cli.cmd -s=intro open http://127.0.0.1:4193/lecture/ --config=output/playwright/repair.config.json 후 run-code --filename output/playwright/intro-ui.cjs. 아래 기존 환경 변수/Chrome workaround를 유지합니다. 재검증 로직은 intro-logic-behavior.cjs와 intro-logic-audit-all.cjs입니다.
+- Before portal/Logic6화면, After Intro18/Logic477/portal3화면: output/playwright/intro-*.png. [비교 HTML](../output/playwright/intro-comparison.html), output/intro-validation.json 및 [구현/편집 안내](LET_ME_INTRODUCE.md)를 참고합니다.
+- lint script 없음. 이번 추가 기능의 원격 Actions/Pages는 미실행/미검증이며 로컬 성공과 구분합니다. 기존 legacy 전체 경로 검증은 아래 이전 Monorepo QA 이력이며 해당 routing 소스는 이번 작업에서 변경하지 않았습니다.
+
+
+## Monorepo migration — 2026-11-30 (현재 경로)
+
+- Root `npm ci && npm test && npm run check:content && npm run build && npm run check:site` 후 `npm run preview -- --port 4192`로 strict static server를 실행합니다. 포털은 `http://127.0.0.1:4192/lecture/`, Logic은 `http://127.0.0.1:4192/lecture/logic/#/1`입니다.
+- Preview는 GitHub Pages 관련 동작을 재현하기 위해 missing path를 root404 HTML/HTTP404로 전달합니다. 무조건200 SPA rewrite로 deep-link 성공을 위장하지 않습니다. JS 호환 모듈의 allowlist 이동과 알려지지 않은 경로의404 유지를 각각 검사합니다.
+- 실제 전체 Logic 93장/전 공개 단계 × 1920×1080,1366×768,1280×720 =477화면 PASS. Clipping/겹침/contrast/math/SVG/Mermaid/console/정상URL asset404/외부 요청0. hash 직접 진입 후 reload하여 초기 상태를 검증했고 reveal 정·역방향을 확인했습니다.
+- Portal3해상도 카드→Logic/키보드/실제 Noto/대비min5.52/overflow PASS. Chapter aliases12×3=36 reload PASS. legacy44사례(실제alias37+경계숫자+prefix/presenter/click-query), root hash 변환, unknown/future7경로 PASS. 이 시나리오의51 document404는 예상이며 asset404는0입니다.
+- Gate24/FA8 전 조합을 각 해상도에서, timing64corner/±skew/0ns/Reset/6slider/Tab/Space/마우스, Quiz12/operation9/학습flow/목차/전체화면/Presenter/빈 notes PASS.
+- 제목93개·한글396종 및 SVG/표/버튼/Mermaid custom Noto, 수식 KaTeX_Math PASS. Mermaid Shadow DOM24화면, K-map16셀/group/Gray 검증도 PASS.
+- 기존 CLI 환경/repair.config.json을 그대로 사용했습니다. 예: `playwright-cli.cmd -s=mono run-code --filename output/playwright/monorepo-audit-1920.cjs`. 다른 해상도와 monorepo-{routes,behavior,learning,stages,navigation,access,font-coverage,mermaid,map,typography}.cjs가 세부 검사입니다.
+- Before39/After477 및 portal PNG는 output/playwright/monorepo-*.png, [비교 HTML](../output/playwright/monorepo-comparison.html), 최종 결과는 output/monorepo-validation.json입니다. [구조/명령/제한](MONOREPO_MIGRATION.md)을 참고합니다.
+- 이번 변경은 원격 미반영입니다. 실제 GitHub Pages의404·공개 UI와 새 Actions Run은 배포 승인 후 검증해야 합니다. 아래 섹션의 옛 /lecture/ Slidev 경로는 이전 이력입니다.
+
 ## DeviceBook design adoption — 2026-11-27
 
 - 상세 결과: [devicebook-review.md](devicebook-review.md), 영구 기준: [design-reference.md](design-reference.md).

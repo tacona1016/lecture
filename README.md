@@ -1,52 +1,121 @@
-# Logic Design Fundamentals
+# Engineering Lectures
 
-Digital Logic to SRAM · 강의자가 회로 동작을 단계적으로 설명하는 Slidev + Vue 3 세미나입니다.
-영문 제목과 기술 용어, 한국어 설명으로 구성합니다. 각 챕터는 학습 목표·선수 지식·풀이 예제·검산을 포함합니다.
+Slidev + Vue 3 + Markdown 기반의 공개 공학 강의 모음입니다. **루트는 강의 포털, 각 강의는 독립 npm workspace**이며 GitHub Pages에는 하나의 통합 정적 artifact만 배포합니다. 새로운 Backend/UI framework를 사용하지 않습니다.
 
-현재 검증 상태와 제한은 [implementation-status](docs/implementation-status.md)에 기록합니다.
+Logic Design Fundamentals는 12개 챕터와 실습을 담은 93장 강의입니다. Let Me Introduce는 경로, 관계도, 갤러리를 조작하는 9장 자기소개 발표입니다. [구현 상태](docs/implementation-status.md)에서 로컬 검증과 배포 이력을 확인할 수 있습니다.
 
-## Presentation theme
+## Structure
 
-Warm Technical: Warm Ivory 배경, Deep Teal 강조, Dark Slate 본문, Amber 활성 경로를 사용합니다.
-980px / 16:9 canvas와 기존 93장·단계별 공개·실습 동작을 유지합니다. 폰트는 Noto Sans KR Variable이며 신호·숫자의 monospace와 KaTeX 수학 폰트는 보존합니다.
-
-공식 `@fontsource-variable/noto-sans-kr` 5.3.1 패키지를 [vendor](vendor/fontsource-variable-noto-sans-kr/UPSTREAM.md)에 포함하고 npm file dependency로 잠갔습니다.
-이 실행 환경의 registry 다운로드 제한에 대응한 것으로, 기존 의존성은 업그레이드하지 않았습니다. `npm ci`로 재현할 수 있습니다.
-Fontsource CSS의 Unicode ranges와 `font-display: swap`을 사용하며 런타임 CDN 요청은 없습니다. 배포본에 [OFL license](public/licenses/noto-sans-kr-OFL.txt)를 포함합니다.
-테마 변경 결과와 Before/After는 [Warm Technical migration](docs/WARM_TECHNICAL_MIGRATION.md)에 기록합니다. 이번 테마 변경은 원격 배포 승인 전의 로컬 변경입니다.
-
-## Run locally
-
-Node.js 24.20.0을 권장합니다. 선택한 Slidev 53.1.0의 engine 요구로 최소 Node 22.22.0이 필요합니다.
-요청한 22.12+ 범위에서 최신 Slidev 요구를 반영했습니다. 추가 backend나 외부 서비스는 없습니다.
-
-```powershell
-npm ci
-npm test
-npm run check:content
-npm run dev
+```text
+lecture/
+├── AGENTS.md                    # 공통 설계/보안/monorepo 규칙
+├── .agents/skills/slidev-seminar/ # 모든 강의의 작성·검증 workflow
+├── lectures.json                # 실제 등록 강의 목록
+├── package.json / package-lock.json
+├── vendor/fontsource-variable-noto-sans-kr/
+├── portal/                      # HTML/CSS/JS, framework 없음
+├── lectures/logic/              # @lecture/logic 독립 Slidev 프로젝트
+│   ├── AGENTS.md / package.json / slides.md / global-bottom.vue
+│   └── chapters/ components/ styles/ setup/ public/ lib/ scripts/ tests/
+├── lectures/let-me-introduce/   # @lecture/let-me-introduce 개인 발표용 9장
+│   └── package.json / slides.md / styles/ / public/ / scripts/ / README.md
+├── scripts/                     # 전체 build/check/preview/legacy routing
+├── tests/                       # 공통 라우팅/정적 호스팅 검사
+├── docs/
+└── dist/                        # 생성 artifact, Git 제외
+    ├── index.html / 404.html / .nojekyll / assets/
+    ├── logic/                   # Logic index/404/assets/images/fonts
+    └── let-me-introduce/         # Intro index/404/assets/fonts
 ```
 
-`package-lock.json`을 포함하며 로컬과 CI 모두 `npm ci`로 검증했습니다.
-의존성 버전을 변경하지 않는 작업에서는 lockfile을 다시 생성할 필요가 없습니다.
-개발 명령은 현재 Slidev 53.1.0이 지원하는 `slidev`입니다. `--host`는 지원되지 않습니다.
+`dist/`, `node_modules/`, `output/`는 root와 각 workspace에서 모두 Git에 포함하지 않습니다. 과거 상태/QA 문서는 당시 경로를 유지하므로 현재 경로는 이 README 및 최신 문서 섹션을 기준으로 합니다.
+
+## Install, Develop, Test
+
+Node.js **24.20.0** 권장, 최소 **22.22.0**입니다. Slidev **53.1.0**, Vue **3.5.22** 등 기존 버전을 유지합니다. Root에서 한 번 설치하며 child lockfile은 만들지 않습니다.
 
 ```powershell
 npm ci
+npm run dev:logic
+npm run dev:intro
 npm test
 npm run check:content
 npm run build
-npm run check:build
+npm run check:site
 npm run preview
 ```
 
-기본 preview는 `http://127.0.0.1:4173/`입니다. 개발 화면의 Slidev 도구 모음에서 전체 화면과 Presenter를 사용할 수 있습니다.
-←/→로 슬라이드를 이동하고, Tab/Space로 실습 버튼을 조작하세요. Timing 슬라이더는 Tab 후 화살표로 조절합니다.
-설명 순서가 있는 슬라이드는 Footer의 STEP을 확인합니다. ←는 직전 공개 상태를 복원합니다.
-12개 Quiz는 문제 → 정답 → 근거 순서입니다. Footer 중앙 Contents로 목차에 복귀합니다.
-공개 build의 Presenter Mode에는 노트가 없습니다. 별도 로컬 메모는 Git에서 제외된 `output/presenter-notes.md`에만 보관합니다.
+- `dev:logic` (또는 `dev`)은 workspace cwd에서 `slidev`를 실행합니다. 지원하지 않는 `--host`를 추가하지 않습니다.
+- `dev:intro`는 Let Me Introduce 개발 서버, `build:intro`는 Intro만 빌드합니다. 실행/수정/슬라이드 추가 방법은 [Intro README](lectures/let-me-introduce/README.md)에 있습니다. 통합 배포에는 root `build`를 사용합니다.
+- `npm test`는 root 공통 테스트와 모든 workspace의 기존 계산 테스트를 실행합니다.
+- `check:content`는 강의별 검사를 실행합니다. `check:build`는 통합 `check:site`의 호환 명령입니다.
+- `build`는 portal + 모든 등록 강의를 만들며 각각 notes를 제외합니다.
+- 기본 preview는 **http://127.0.0.1:4173/lecture/** 입니다. `npm run preview -- --port 4192`로 port를 바꿀 수 있습니다. Strict static server이며 누락 경로는 실제 404로 응답합니다.
 
-## Course
+Windows에서 실행 중인 Slidev dev 서버가 `.node` 모듈을 열고 있으면 재설치의 unlink가 EPERM으로 실패할 수 있습니다. 본인이 실행한 dev 서버를 정상 종료한 후 `npm ci`를 다시 실행하세요. 이 경우 버전 변경이나 `audit fix --force`는 필요하지 않습니다.
+
+Logic만 독립적으로 개발·빌드·검사할 수도 있습니다.
+
+```powershell
+npm run dev --workspace @lecture/logic
+npm run build --workspace @lecture/logic
+npm run test --workspace @lecture/logic
+npm run check:content --workspace @lecture/logic
+npm run check:build --workspace @lecture/logic -- /lecture/logic/
+npm run preview --workspace @lecture/logic
+```
+
+개별 빌드는 `lectures/logic/dist/`, 전체 빌드는 root `dist/logic/`에 배치합니다. 개별 기본 build/preview base도 `/lecture/logic/`입니다. 공개 배포와 이전 URL 호환 검증은 **통합** preview로 수행합니다.
+
+## URLs and GitHub Pages
+
+다음은 이번 구조의 배포 대상 주소이며, 로컬 검증만으로 실제 원격 전환을 주장하지 않습니다.
+
+| 역할 | 주소/경로 |
+| --- | --- |
+| Portal | `https://tacona1016.github.io/lecture/` |
+| Logic cover | `/lecture/logic/` 또는 `/lecture/logic/#/1` |
+| Intro cover | `/lecture/let-me-introduce/` 또는 `/lecture/let-me-introduce/#/1` |
+| Chapter | `/lecture/logic/#/ch05` |
+| Lab | `/lecture/logic/#/lab-timing?clicks=2` |
+| Presenter | `/lecture/logic/#/presenter/ch05` |
+
+기존 `/lecture/1`, `/25`, `/toc`, `/ch05`, `/lab-timing` 및 실제 별칭·발표 경로는 새 Logic hash 경로로 변환합니다. 슬라이드 범위와 alias allowlist 밖의 경로, 향후 `/lecture/sram/`, `/device/` 등은 가로채지 않습니다. `/lecture/` 자체는 포털입니다.
+
+GitHub Pages의 unknown history URL은 root `404.html`을 **HTTP 404**로 전달한 뒤, 그 HTML의 작은 모듈이 허용된 경로만 `location.replace`합니다. 최초 404 transport는 정상적인 호환 처리의 일부입니다. 새 canonical hash 경로는 서버에 history 경로를 보내지 않아 직접 진입/새로고침에서 404가 필요 없습니다. JS를 끈 경우 404의 포털 링크를 이용합니다. Preview가 이를 200 SPA fallback으로 숨기지 않습니다.
+
+```powershell
+npm run build -- --base /sample-repository/
+npm run check:site -- --base /sample-repository/
+npm run preview -- --base /sample-repository/
+```
+
+Root `scripts/pages-base.mjs`는 프로젝트 site `/<repo>/`, 사용자 site `/`를 계산합니다. 강의 base는 root base + slug입니다. 자산은 각 `/.../<slug>/` 안에 배치하며 다른 강의의 public/styles/components를 공유 검색하지 않습니다.
+
+기존 `.github/workflows/deploy.yml`은 main push/수동 dispatch, Node/Actions 버전, 최소 권한, build→deploy, github-pages environment를 유지합니다. root npm ci → 전체 tests/content → 통합 build → check:site → **root dist 한 개** upload/deploy 순서입니다. 강의별 별도 Pages 배포를 만들지 않습니다.
+
+## Add a Lecture
+
+향후 예시는 `lectures/sram/`, `lectures/device/`, `lectures/architecture/`입니다. 현재 빈 프로젝트나 비활성 링크는 만들지 않았습니다.
+
+1. Root AGENTS, [디자인 가이드](docs/design-reference.md), 기존 Skill 및 해당 강의의 기술 전제를 읽고 실제 커리큘럼/slug를 정합니다.
+2. `lectures/<slug>/`에 독립 Slidev entry/chapters/components/styles/setup/public/lib/tests를 작성합니다. 필요한 작은 디자인 패턴을 재사용하되 다른 강의의 globals를 직접 끌어오지 않습니다.
+3. private package `@lecture/<slug>`를 지정합니다. 필요한 Slidev/Vue dependency만 정확한 버전으로 선언합니다. Noto dependency는 `file:../../vendor/fontsource-variable-noto-sans-kr`입니다.
+4. dev/test/check:content/check:build를 강의 cwd 기준으로 구성합니다. build는 기존 공통 wrapper `node ../../scripts/build-lecture.mjs --without-notes`를 재사용할 수 있습니다. `routerMode: hash`와 course-local assets를 적용합니다.
+5. `check:content`는 강의별 제약을 검사하고 `output/content-report.json`에 `{ "total": <실제 장수>, "aliases": [<실제 alias>] }`를 씁니다. Logic의 12장 전용 검사 규칙을 다른 강의에 그대로 강제하지 않습니다.
+6. `lectures.json`에 slug/package/title/subtitle/description/metadata 한 항목을 추가합니다. 독립 workspace를 등록하지 않으면 build 검사가 오류를 냅니다. 포털 카드와 통합 build는 등록 목록을 사용하므로 root 코드를 다시 바꾸지 않습니다.
+7. root에서 `npm install --package-lock-only`로 lock을 정합하게 갱신하고 `npm ci`로 재현합니다. child lockfile을 추가하지 않습니다.
+8. root test/content/build/check:site 및 Playwright로 새 강의와 기존 강의의 경로/모든 화면·공개 단계를 검사합니다. 실제 원격 배포는 해당 변경의 승인이 있어야 합니다.
+
+## Common Design and Presentation
+
+Warm Technical / Noto Sans KR Variable / 980px 16:9 / KaTeX math fonts를 유지합니다. 색과 상태 label, 질문→시각화→수식→실습→설계 함의를 연결하는 디자인은 [design-reference](docs/design-reference.md)에 있습니다. 기존 Predict/Challenge/Quiz와 실제 브라우저 검증 규칙을 재사용합니다.
+
+공식 Fontsource 5.3.1 전체 원본과 [출처](vendor/fontsource-variable-noto-sans-kr/UPSTREAM.md), [OFL](lectures/logic/public/licenses/noto-sans-kr-OFL.txt)를 유지합니다. 폰트는 로컬 file dependency/Unicode subsets/font-display swap이며 런타임 CDN 요청이 없습니다. Portal은 vendor CSS/WOFF2를 자체 assets에, Logic은 Vite가 course-scoped assets에 번들합니다.
+
+←/→는 공개 단계와 슬라이드 이동, Tab/Space는 Lab 입력, Footer Contents는 강의 목차입니다. Presenter Mode는 유지하되 공개 build에는 발표자 노트가 없습니다. 내부 메모는 공개 저장소/산출물에 넣지 않습니다.
+
+## Logic Design Curriculum
 
 표지·3×4 클릭 목차와 91장의 교육 슬라이드, 총 93장입니다. 목차는 슬라이드 번호 대신 안정적인 alias를 사용합니다.
 Setup 동작/수식과 SRAM Hold/Read/Write의 학습 목표를 분리해 기존 90장에서 3장을 추가했습니다.
@@ -68,55 +137,8 @@ Setup 동작/수식과 SRAM Hold/Read/Write의 학습 목표를 분리해 기존
 
 11장은 선택 심화입니다. SRAM의 필수 선수 과정이 아닙니다.
 세 실습의 alias는 `lab-gates`, `lab-adder`, `lab-timing`입니다. 모두 브라우저에서 계산하며 Reset을 제공합니다.
-`lib/logic.mjs`를 Vue와 Node 테스트가 공유합니다. SRAM·CDC 파형은 개념 도식이며 SPICE/실측 데이터가 아닙니다.
+`lectures/logic/lib/logic.mjs`를 Vue와 Node 테스트가 공유합니다. SRAM·CDC 파형은 개념 도식이며 SPICE/실측 데이터가 아닙니다.
 
-## Build and GitHub Pages
-
-```powershell
-npm run build -- --base /sample-repository/
-npm run check:build -- /sample-repository/
-npm run preview -- --base /sample-repository/
-```
-
-Preview가 표시하는 base URL로 접속하세요. 사용자 사이트 `<owner>.github.io`는 `/`, 프로젝트 사이트는 `/<repo>/`입니다.
-`scripts/pages-base.mjs`가 GitHub repository 환경변수에서 base를 계산합니다. 저장소 이름은 소스에 고정하지 않습니다.
-Diagram은 저장소의 SVG를 Vite로 inline 번들링해 본문과 같은 로컬 웹폰트를 사용합니다. Public SVG와 Slidev preload 경로도 보존하며 웹폰트나 이미지 CDN에 의존하지 않습니다.
-
-저장소는 [tacona1016/lecture](https://github.com/tacona1016/lecture), 기본 브랜치는 main입니다.
-이 저장소의 Pages base는 `/lecture/`이며, 사이트 주소는 https://tacona1016.github.io/lecture/ 입니다.
-새 저장소에 복사할 때는 다음 순서로 배포합니다.
-
-1. `npm ci`로 설치하고 빌드·산출물·UI 검증을 완료합니다.
-2. 의도한 GitHub 저장소와 remote를 확인한 후 소스와 lockfile을 main에 업로드합니다.
-3. GitHub **Settings → Pages → Build and deployment → Source: GitHub Actions**를 선택합니다.
-4. `Deploy Slidev to GitHub Pages` 실행 성공과 제공된 실제 Pages URL을 확인합니다.
-
-Workflow는 main push와 수동 실행에 반응하며 `npm ci` → 검사 → `slidev build --without-notes --base ...` → 공식 Pages actions 순서입니다.
-Build job에는 contents read와 Pages metadata 조회를 위한 pages read를, deploy job에는 pages write와 id-token write를 부여합니다.
-Configure Pages의 자동 활성화는 꺼 두었으므로 Pages Source 설정은 사용자가 수행해야 합니다.
-공개 artifact는 `dist`만 포함합니다. Source의 speaker notes는 build에서 제외합니다.
-최초 Run은 코드 빌드에 성공했지만 Pages 미설정으로 Configure Pages가 `Not Found`를 반환했습니다.
-사용자가 Source를 GitHub Actions로 설정한 뒤 [Run #1의 attempt 2](https://github.com/tacona1016/lecture/actions/runs/42229136937/attempts/2)에서 Build와 Deploy 성공을 확인했습니다.
-이 결과는 initial commit의 배포 결과입니다. 후속 로컬 수정의 원격 검증 여부는 implementation-status와 최종 작업 보고를 확인하세요.
-
-## Verification
-
-`npm test`는 24개 gate 조합, full adder 8조합, 8-bit 덧셈 65,536조합,
-setup 경계/양·음 skew, hold 부호, K-map 16행, Gray 인접성,
-10-bit 입력열 1,024개의 Moore/Mealy 검출과 Pages base를 확인합니다.
-추가로 4-bit ripple의 512개 입력과 setup 타임라인의 64개 slider 끝값 조합을 검사합니다. 총 12개 테스트입니다.
-`npm run check:content`는 실제 Slidev parser로 빈 슬라이드·frontmatter 경로를 확인하며 챕터 순서·장수·alias 고유성·목차 링크·로컬 SVG 참조도 검사합니다.
-`npm run check:build -- /lecture/`는 실제 index.html의 preload·script·CSS·favicon 참조 파일과 SPA fallback이 존재하는지 검사합니다.
-SVG의 `src`는 `images/gates.svg`처럼 public 기준 경로를 사용합니다. LocalDiagram이 base를 붙이며 Slidev preload도 같은 경로를 사용합니다.
-
-로컬 production build를 Playwright CLI로 검증했습니다. `/lecture/`에서 93장 × 세 해상도(1920×1080, 1366×768, 1280×720)의
-초기/최종 상태 342개를 검사했습니다. 발견된 Footer 여백 침범은 수정 후 재검사했으며 수식·SVG·Mermaid·console·404 오류는 없습니다.
-목차 12개 왕복·alias 새로고침, 퀴즈/회로의 전진·후진 복원, 실습 전 조합·키보드·Reset·64개 timing corner를 확인했습니다.
-전체 화면·Overview·Presenter Mode도 확인했습니다. Before/After와 상세 범위는 [presenter-review](docs/presenter-review.md)에 있습니다.
-이 검증 기록은 원격 반영 전의 결과입니다. 배포 여부는 이 Commit의 [Actions Run](https://github.com/tacona1016/lecture/actions/workflows/deploy.yml)과 최종 작업 보고에서 별도로 확인하세요.
-
-실제 브라우저 QA 절차는 [browser-qa.md](docs/browser-qa.md)에 있습니다.
-소스 검사나 SVG 단독 검사와 실제 Slidev 렌더링 결과를 구분해 보고합니다.
 
 ## Sources and assets
 

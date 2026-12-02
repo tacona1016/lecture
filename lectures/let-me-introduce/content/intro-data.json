@@ -1,0 +1,150 @@
+{
+  "name": "YOUR NAME",
+  "profilePhoto": "images/placeholder/profile.webp",
+  "birthPlace": "",
+  "currentResidence": "",
+  "familySummary": "",
+  "age": 36,
+  "lifeTimeline": [
+    {
+      "age": 0,
+      "title": "출생",
+      "detail": ""
+    },
+    {
+      "age": 6,
+      "title": "유년기",
+      "detail": ""
+    },
+    {
+      "age": 13,
+      "title": "10대",
+      "detail": ""
+    },
+    {
+      "age": 20,
+      "title": "20대",
+      "detail": ""
+    },
+    {
+      "age": 30,
+      "title": "30대",
+      "detail": ""
+    },
+    {
+      "age": 36,
+      "title": "현재",
+      "detail": ""
+    }
+  ],
+  "hobbies": [
+    {
+      "title": "목공",
+      "detail": "",
+      "image": "images/placeholder/hobby-woodwork.webp",
+      "alt": "목공 작업대와 도구의 임시 이미지"
+    },
+    {
+      "title": "사진",
+      "detail": "",
+      "image": "images/placeholder/hobby-photography.webp",
+      "alt": "카메라와 사진 인화지의 임시 이미지"
+    },
+    {
+      "title": "별보기",
+      "detail": "",
+      "image": "images/placeholder/hobby-stargazing.webp",
+      "alt": "밤하늘과 망원경의 임시 이미지"
+    }
+  ],
+  "careerTimeline": [
+    {
+      "title": "Career Milestone 01",
+      "period": "기간 입력",
+      "role": "역할 입력",
+      "focus": [],
+      "detail": ""
+    },
+    {
+      "title": "Career Milestone 02",
+      "period": "기간 입력",
+      "role": "역할 입력",
+      "focus": [],
+      "detail": ""
+    },
+    {
+      "title": "Career Milestone 03",
+      "period": "기간 입력",
+      "role": "역할 입력",
+      "focus": [],
+      "detail": ""
+    }
+  ],
+  "interests": [
+    {
+      "title": "SRAM",
+      "detail": ""
+    },
+    {
+      "title": "STCO",
+      "detail": ""
+    },
+    {
+      "title": "AI",
+      "detail": ""
+    },
+    {
+      "title": "자동화",
+      "detail": ""
+    }
+  ],
+  "philosophy": [
+    {
+      "keyword": "일이관지",
+      "note": ""
+    },
+    {
+      "keyword": "강강약강",
+      "note": ""
+    }
+  ],
+  "familyPhotos": [
+    {
+      "title": "",
+      "detail": "",
+      "image": "images/placeholder/family-01.svg",
+      "alt": "가족 사진 교체용 임시 장면 1"
+    },
+    {
+      "title": "",
+      "detail": "",
+      "image": "images/placeholder/family-02.svg",
+      "alt": "가족 사진 교체용 임시 장면 2"
+    },
+    {
+      "title": "",
+      "detail": "",
+      "image": "images/placeholder/family-03.svg",
+      "alt": "가족 사진 교체용 임시 장면 3"
+    },
+    {
+      "title": "",
+      "detail": "",
+      "image": "images/placeholder/family-04.svg",
+      "alt": "가족 사진 교체용 임시 장면 4"
+    },
+    {
+      "title": "",
+      "detail": "",
+      "image": "images/placeholder/family-05.svg",
+      "alt": "가족 사진 교체용 임시 장면 5"
+    },
+    {
+      "title": "",
+      "detail": "",
+      "image": "images/placeholder/family-06.svg",
+      "alt": "가족 사진 교체용 임시 장면 6"
+    }
+  ],
+  "closingMessage": "THANK YOU"
+}

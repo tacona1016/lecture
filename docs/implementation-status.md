@@ -1,5 +1,55 @@
 # Implementation status
 
+## 2026-12-03 · 운영 배포 승인 후 진행 중
+
+사용자가 이번 Monorepo·Dynamic Personal Intro 변경의 운영 반영을 승인했습니다. 대상은 tacona1016/lecture main이며 기준 원격은 5c3fe173입니다. 연결된 GitHub 도구로 커밋·fast-forward 반영 후 Actions Build/Deploy와 공개 페이지를 확인합니다. [배포 기록](DEPLOYMENT_2026-12-03.md)에서 결과를 갱신합니다. 아래의 미배포 상태는 승인 전 작업 이력입니다.
+
+
+## 2026-12-02 · Dynamic Personal Intro (로컬 구현·검증 완료)
+
+- 새 확정9장 순서와 사용자 제공 나이/취미/관심사/철학을 JSON에 반영했습니다. Hero/Context/PersonalTimeline/InterestNetwork/PhilosophySplit와6장사진갤러리가 연결됐습니다.
+- 내장 imagegen으로 익명대표/취미4사진을 만들고 자체SVG6장으로 가족사진 자리를 구성했습니다. WebP4장합계0.93MB, public-local경로입니다.
+- npm ci --offline, Intro독립build, root test/content/integratedbuild/site461refs PASS. dev서버3037 HTTP200 후 종료했습니다. Before15화면, 첫화면검토 후 철학 배경과 경력카드를 수정했습니다.
+- 최종3해상도 30개 상태/84캡처, 한국어Noto·대비·잘림·주요겹침·이미지10경로·키보드·Reset·재진입·reduced·Presenter·전체화면 PASS. 콘솔/Promise/네트워크404/외부요청0. 프레임표본p95=17ms/50ms초과0.
+- 로컬 구현을 마쳤습니다. 다음 재개는 실제 개인 정보·사진 입력 또는 사용자 배포 요청입니다. 세부 사항은 docs/DYNAMIC_PERSONAL_INTRO.md와 최신 SESSION_HANDOFF를 읽습니다.
+- 이번 변경 Commit/Push/배포는 미실행입니다.
+
+
+## 2026-12-02 · Cinematic Intro 9장
+
+- A · 기존 workspace, 템플릿 기록, 사용자 Skill 설치 파일과 미커밋 상태를 확인했습니다. 공식 frontend-design 지침은 읽기 전용으로 참고했습니다. Claude Artifact 화면은 Chrome과 웹 리더의 접근 제한으로 확인할 수 없었습니다.
+- B–D · 개인 데이터 JSON과 9개 장면을 연결했습니다. SVG 조형, 글자 순차 등장, 경로 그리기, 선택형 노드·갤러리, 모자이크, 소실점 단계가 동작합니다. 슬라이드 이탈 시 조작 영역이 언마운트됩니다. 실제 화면 확인 후 표지 조형의 어두운 층과 글자 진입을 조정했습니다.
+- E · 기존 alias 6개를 유지하고 3개를 추가했습니다. 포털 메타데이터와 검사를 갱신했습니다. 기존 의존성으로 루트 설치·테스트·콘텐츠 검사·통합 빌드·461개 자산 참조 검사를 통과했습니다.
+- F · 세 해상도에서 81화면, 키보드·마우스, 정지 상태, reduced motion, Presenter, 390px 모바일 진입을 검증했습니다. [QA 기록](browser-qa.md)과 [편집 안내](../lectures/let-me-introduce/README.md)를 참고하세요.
+- 로컬 구현·검증 완료. 원격 반영은 이번 변경의 배포 승인 후 진행할 작업입니다. 운영 URL에서의 개편 결과는 미검증입니다.
+
+## 2026-12-01 — Let Me Introduce: 로컬 구현·검증 완료 / 원격 미반영
+
+- Phase A 완료: 기존 Monorepo Case A를 확인했습니다. 작업 전 222개 현재 파일을 output/intro-baseline/에 hash와 사본으로 보존했고 기존 미커밋 변경을 유지했습니다.
+- Phase B 완료: lectures/let-me-introduce/에 독립 workspace(7파일)를 추가했습니다. 표지에는 Let Me Introduce만, 나머지 5장은 실제 DOM 요소도 없는 빈 화면입니다. 개인 정보/예시 이력/작성 예정 문구는 없습니다. Warm Technical/로컬 Noto/980px16:9/hash/독립 CSS를 적용하고 Logic 소스는 수정하지 않았습니다.
+- Phase C 완료: registry에 Intro 카드, root dev:intro/build:intro, 공통 독립 artifact 검사, root AGENTS/README와 Intro README를 추가했습니다. 기존 다중 강의 Skill/Workflow/build-site/portal 소스는 그대로 재사용했습니다.
+- Phase D 완료: root npm ci713/test(root6+Logic12+Intro template)/content(Logic12·93·37+Intro6·6)/Intro build/check/통합 build/check:site461refs PASS. dev:intro 실제 startup/HTTP200 후 정상 종료했습니다. 기존 dependency 기록757개는 모두 동일하며 신규 workspace와 symlink2개만 추가했습니다.
+- Phase E 완료: Playwright Intro18화면(6장×3해상도), portal3화면/2카드/키보드 이동, alias18새로고침, 전진/후진/전체화면/Presenter/custom Noto/Korean subset PASS. 원래 Logic93장·모든공개3해상도477화면 및 역방향 PASS, Gate24/FA8/Quiz12×3해상도/timing64corner/±skew/0ns/Reset/keyboard PASS. clipping/겹침/contrast/math/SVG/Mermaid/console/404/외부요청0입니다.
+- Phase F 완료: 현재 작업 기준 Logic53개 소스 byte 동일, 기존 package757기록 동일, 기존 222개 파일 중 승인 범위 밖 변경/삭제0을 검증했습니다. docs/LET_ME_INTRODUCE.md, browser-qa, SESSION_HANDOFF에 결과/재개 방법을 기록했습니다. lint script는 기존 프로젝트에 없어 미실행입니다.
+- 증거: output/intro-validation.json, intro-preservation.json, intro-*.log, output/playwright/intro-*.{cjs,json,png}, intro-comparison.html. 산출물에 원본 Markdown/편집 주석/개발 문서가 포함되지 않았습니다.
+- 남은 작업/재개 지점: 로컬 구현은 완료했습니다. 사용자 배포 승인 전에는 멈춥니다. 승인 후 기존 미배포 Monorepo 전환과 Intro를 함께 diff 검토→Commit/Push→실제 Actions build/deploy와 공개 portal/Logic/Intro URL 검증을 진행합니다. 미완료 원격 상태를 성공으로 보고하지 않습니다.
+
+## Lecture monorepo migration — 2026-11-30 로컬 구현·검증 완료 / 원격 미반영
+
+- Phase A 완료: 원격 main은 5c3fe173, 로컬 initial HEAD/기존 M/?? 및 읽기 전용 .git을 확인했습니다. 206개 현재 파일을 output/monorepo-baseline/에 hash와 함께 보존했습니다. 이동 전 npm ci(711)/기존 테스트12/93장·37alias/content/build(8.21초) PASS, Before 39화면을 캡처했습니다.
+- Phase B 완료: root npm workspaces(lectures/*)/단일 lockfile, private @lecture/logic, 기존 Slidev53.1.0/Vue3.5.22/font vendor를 유지했습니다. offline lock 갱신과 root npm ci(712 packages) PASS. 독립 build wrapper는 workspace cwd와 course base/--without-notes를 적용합니다.
+- Phase C 완료: slides/global-bottom/chapters/components/styles/public/lib/tests/setup/강의 scripts를 lectures/logic/으로 실제 이동했습니다. entry headmatter routerMode:hash 외의 교육 본문·계산·시뮬레이터·SVG·테스트는 보존합니다. 기존 tests의 공통 pages-base import는 얇은 re-export로 유지합니다.
+- Phase D 완료: 설치된 Slidev createWebHashHistory, 독립 build/test/dev startup(강의 cwd 및 localhost HTTP200), /lecture/logic/ 및 17 entry refs PASS. 모든 hash slide 진입/새로고침과 Presenter를 실제 브라우저에서 확인했습니다.
+- Phase E 구현 완료: portal/index.html, assets의 독립 Warm Technical/Noto UI 및 lectures.json의 실제 Logic 카드 1개. 미제작 강의 링크는 생성하지 않았습니다.
+- Phase F 구현 완료: root build-site/check-site/strict static preview, 단일 통합 dist(.nojekyll, root/logic404, portal assets, logic assets). 기존 Actions/Node 버전 유지하며 workflow는 통합 build/check:site를 실행합니다. 원격 CI는 이번 변경에 미실행입니다.
+- Phase G 완료: 실제 alias37개+숫자1/25/93+prefix/presenter/click-query 등 legacy44사례, root hash 변환 PASS. unknown/future7경로는404로 유지합니다. 최초 문서404(51건)는 의도한 호환/unknown 경로이며 자산404는0입니다. 공통 테스트는 dot-segment base, namespace 충돌 및 strict HTTP404를 검증합니다.
+- Phase H 완료: root/Logic AGENTS, README, 디자인 가이드의 구조 안내를 갱신했습니다. 사용자가 기존 Skill 확장안을 보호 경로에 복사했고 실제 내용 일치·root 발견 가능·Logic domain checklist 보존을 확인했습니다.
+- Phase I 완료: 깨끗한 root npm ci(712 packages, 최종34초), Root6+기존Logic12 tests, content12/93/37, 통합 build, site329refs PASS. 50개 강의 파일의 이동 및 entry hash 설정 외 콘텐츠/테스트/회로/style의 byte 보존, 기존754개 version/integrity 유지 PASS.
+- 실제 Playwright: 93장·전 공개 상태 × 3해상도 =477화면, clipping/주요 겹침/대비/수식/SVG/Mermaid/console/정상경로404/외부요청0. Gate24/FA8을 각 해상도에서, timing64corner/±skew/0ns/Reset/키보드, Quiz12/operation9/새학습flow/전체화면/Presenter PASS. Portal3해상도 Noto/대비(min5.52)/keyboard/overflow PASS, chapter alias reload36건 PASS.
+- 해결한 환경 문제: dev smoke test가 Windows OXC native 모듈을 열고 있어 마지막 재설치가 EPERM으로 실패했습니다. 해당 모듈을 가진 본인 테스트 프로세스를 확인·종료한 뒤 동일 lockfile로 npm ci 및 모든 검사를 다시 통과했습니다. 버전·권한·보안 설정은 변경하지 않았습니다.
+- 증거: [MONOREPO_MIGRATION.md](MONOREPO_MIGRATION.md), [browser-qa.md](browser-qa.md), output/monorepo-validation.json, output/monorepo-preservation.json, output/monorepo-final-*.log, [Before/After](../output/playwright/monorepo-comparison.html).
+- 정확한 재개 지점: 로컬 구현/검증은 완료입니다. 승인 전 Push/배포를 하지 않습니다. 승인 시 최신 원격 main을 재조회하고 baseline/move manifest로 이번 이동50개와 신규/수정 파일만 반영합니다. 원격 workflow 및 실제 Pages404 동작은 아직 미검증이며 배포 후 확인해야 합니다. old local HEAD 기준 reset/clean/stage 전체를 하지 않습니다.
+
 ## DeviceBook design reference — 2026-11-27 main 반영 / Build·Deploy 성공
 
 - 기준: 기존 202개 파일을 `output/devicebook-baseline/manifest.json` 및 사본으로 보존했습니다. 기존 `.git` HEAD가 오래된 상태이므로 기존 M/??를 이번 변경으로 간주하지 않습니다. 로컬 검증 후 2026-11-27 사용자가 이번 변경의 Commit·main 반영·원격 배포를 명시 승인했습니다.

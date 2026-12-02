@@ -1,0 +1,18 @@
+[
+  {
+    "slug": "logic",
+    "package": "@lecture/logic",
+    "title": "Logic Design Fundamentals",
+    "subtitle": "Digital Logic to SRAM",
+    "description": "디지털 논리설계의 기초부터 Timing, CDC, SRAM까지 학습하는 강의입니다.",
+    "metadata": "12 Chapters · 93 Slides · 3 Interactive Labs"
+  },
+  {
+    "slug": "let-me-introduce",
+    "package": "@lecture/let-me-introduce",
+    "title": "Let Me Introduce",
+    "subtitle": "Personal Introduction",
+    "description": "자기소개 프레젠테이션",
+    "metadata": "9 Scenes"
+  }
+]

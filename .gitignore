@@ -1,5 +1,6 @@
 node_modules/
 dist/
+# Workspace build/QA artifacts are also ignored by these directory patterns.
 .npm-cache/
 .playwright-cli/
 output/

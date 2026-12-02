@@ -1,0 +1,25 @@
+{
+  "name": "@lecture/logic",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "scripts": {
+    "dev": "slidev",
+    "build": "node ../../scripts/build-lecture.mjs --without-notes",
+    "preview": "node ../../scripts/preview.mjs --root dist --base /lecture/logic/",
+    "test": "node --test tests/*.test.mjs",
+    "check:content": "node scripts/check-content.mjs",
+    "check:build": "node scripts/check-build.mjs"
+  },
+  "devDependencies": {
+    "@slidev/cli": "53.1.0",
+    "@slidev/theme-default": "0.25.0",
+    "vue": "3.5.22"
+  },
+  "dependencies": {
+    "@fontsource-variable/noto-sans-kr": "file:../../vendor/fontsource-variable-noto-sans-kr"
+  }
+}

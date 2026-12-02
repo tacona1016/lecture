@@ -1,6 +1,10 @@
 # Presentation Design Reference
 
-기준일: 2026-11-27. 이 문서는 Logic Design Fundamentals의 지속적인 디자인 기준입니다. 외부 사이트가 바뀌어도 자동으로 따라 바꾸지 않습니다. 사용자가 새로운 디자인 변경을 명시적으로 요청할 때 기준을 갱신합니다.
+디자인 기준일: 2026-11-27. 이 문서는 Engineering Lectures의 지속적인 디자인 기준입니다. 외부 사이트가 바뀌어도 자동으로 따라 바꾸지 않습니다. 사용자가 새로운 디자인 변경을 명시적으로 요청할 때 기준을 갱신합니다.
+
+구조 안내(2026-11-30): 디자인 값은 그대로이며 강의 소스만 `lectures/<slug>/`로 이동했습니다. 아래 `styles/`, `components/`, `lib/`, `slides.md` 및 Markdown 예시는 선택한 강의 root 기준입니다. 현재 구현은 `lectures/logic/`입니다. Root `portal/`은 같은 팔레트/로컬 Noto를 사용하는 가벼운 강의 선택 페이지이며 슬라이드 전용 16:9/980px 제약은 강의에 적용합니다. 공통 문서는 root docs, root AGENTS/Skill에 유지합니다.
+
+통합 검증은 root `npm ci`, `npm test`, `npm run check:content`, `npm run build`, `npm run check:site`입니다. Logic URL은 `/lecture/logic/#/...`, portal은 `/lecture/`입니다. 옛 보고서의 `/lecture/` Slidev 경로는 당시 이력이며 현재 강의 base는 `/lecture/logic/`입니다. 이 구조 안내는 색상·Typography·교육 패턴을 바꾸지 않습니다.
 
 ## 1. Design Philosophy
 

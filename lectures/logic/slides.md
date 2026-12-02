@@ -7,6 +7,7 @@ author: Logic Design Seminar
 lang: ko
 favicon: /favicon.svg
 colorSchema: light
+routerMode: hash
 aspectRatio: 16/9
 canvasWidth: 980
 transition: none
