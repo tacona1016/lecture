@@ -1,0 +1,12 @@
+<head>
+  <!-- Inline and fail-closed before any module or slide renders. Intro only. -->
+  <style>
+    html:not([data-intro-access="unlocked"]), html:not([data-intro-access="unlocked"]) body { background: #F7F5EF !important; }
+    html:not([data-intro-access="unlocked"]) body > :not(#intro-access-root):not(noscript) { visibility: hidden !important; pointer-events: none !important; }
+    html:not([data-intro-access="unlocked"]) body::after { content: 'LET ME INTRODUCE · Loading access prompt…'; position: fixed; inset: 0; display: grid; place-items: center; color: #26343C; font: 16px sans-serif; }
+    html[data-intro-access="locked"] body::after { display: none; }
+  </style>
+</head>
+<body>
+  <noscript>프레젠테이션을 보려면 JavaScript를 켜 주세요.</noscript>
+</body>

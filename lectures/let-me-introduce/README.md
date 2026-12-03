@@ -79,3 +79,52 @@ npm run preview
 - 루트에서 `npm test`, `npm run check:content`, `npm run build`, `npm run check:site`를 실행합니다. 콘텐츠 검사는 순서, 나이 범위, 데이터 형식과 로컬 이미지 존재 여부도 확인합니다.
 
 GitHub Pages는 공개 사이트입니다. 실물 사진·가족 정보·회사 정보는 공개 가능한 자료만 넣으세요. 통합 공개 빌드는 `--without-notes`를 사용합니다. Push와 공개 배포는 해당 변경의 별도 승인 후 진행합니다.
+
+## Presentation Password Gate
+
+Intro에만 적용하는 UI 접근 억제 화면입니다. 포털과 Logic Design은 기존대로 공개됩니다. 비밀번호를 입력하면 기존 9개 장면과 현재 hash 경로가 표시됩니다. 우측 상단 `Lock`으로 다시 잠글 수 있습니다.
+
+같은 탭에서는 `sessionStorage`의 `lecture:intro:unlocked`로 새로고침 후에도 상태를 유지합니다. 설정의 salt/hash가 바뀌면 새 빌드를 불러올 때 이전 상태는 무효화됩니다. 탭 세션이 종료되면 재입력합니다. 브라우저의 탭 복제·세션 복원 기능은 sessionStorage를 복사하거나 복원할 수 있으므로 확실히 다시 입력하려면 Lock을 누르세요. 고정 시간 만료는 없으며, 저장소를 사용할 수 없으면 현재 페이지에서만 잠금 해제됩니다. localStorage에는 접근 상태를 저장하지 않습니다.
+
+### 비밀번호 설정·변경
+
+저장소 루트의 대화형 터미널에서 실행합니다. 새 비밀번호는 화면에 표시되지 않고 두 번 확인하며, 12자 미만이면 경고 후 설정을 보존합니다. 빈 입력은 안전한 임의 비밀번호를 생성해 터미널에 한 번 표시합니다.
+
+```powershell
+npm run password:intro
+# 또는 32자 임의 비밀번호 생성
+npm run password:intro -- --generate
+npm run build
+npm run check:site
+```
+
+초기 설정도 같은 명령을 사용합니다. 이번 구현에는 안전한 임의 비밀번호로 초기화한 설정이 들어 있습니다. 공유할 비밀번호는 로컬 명령으로 직접 설정하고 별도로 전달하세요. 평문을 명령 인자·소스·Git에 적지 마세요. 생성된 비밀번호를 따로 보관하지 않았다면 다시 설정합니다.
+
+설정 파일은 `config/access-config.json`이며 32-byte 임의 salt와 SHA-256 hash만 저장합니다. UTF-8 `${salt}:${password}`를 해시하며 브라우저 Web Crypto로 비교합니다. 평문과 입력 내용은 서버로 보내지 않습니다. 비밀번호는 공백·대소문자를 포함해 입력한 그대로 비교합니다. Web Crypto가 가능한 HTTPS 또는 localhost에서 실행하세요. 비밀번호 변경 후 **재빌드가 필요**하며, 공개 사이트 반영에는 사용자가 별도로 승인한 배포가 필요합니다.
+
+### 구현·브라우저 검증
+
+Slidev 53.1.0은 `global-top.vue`를 인쇄 시 장면별로 생성하며 일부 route에는 생성하지 않습니다. 따라서 `setup/main.ts`가 Slidev 바깥에 하나의 Vue root를 마운트합니다. `index.html`의 inline CSS가 JavaScript 실행 전 화면 노출을 막고, 잠금 중 Slidev 표면은 숨김·inert·aria-hidden 처리합니다. 키 입력은 capture 단계에서 차단하고 제출 키의 keyup도 처리합니다. `CinemaScene.vue`는 잠금 중 장면 콘텐츠를 마운트하지 않아 해제 시 기존 모션을 시작합니다.
+
+```powershell
+npm test
+npm run check:content
+npm run build:intro
+npm run build
+npm run check:site
+# 설치된 playwright-cli와 Chrome을 사용하는 실제 브라우저 QA
+node lectures/let-me-introduce/scripts/qa-password.mjs
+```
+
+QA는 매번 생성한 임의 비밀번호를 런타임에 주입합니다. 필요하면 로컬 환경 변수 `INTRO_E2E_PASSWORD`와 `INTRO_E2E_REPLACEMENT`로 서로 다른 테스트 값을 주입할 수 있습니다. 소스에 평문을 고정하지 마세요. `INTRO_ACCESS_TEST_CONFIG`는 QA용 Vite 설정 교체이며 정상 빌드 시에는 설정하지 않습니다. QA는 `output/intro-gate/site-0`, `site-1`에만 테스트 빌드를 생성하고 실제 `config/access-config.json`과 통합 `dist/`를 보존합니다. 런타임 코드 파일은 종료 시 삭제합니다. 테스트는 UI 동작 검증이며 서버 측 보호 검증이 아닙니다. 결과는 `output/intro-gate/browser-report.txt`, 대표 및 장면별 화면은 `output/playwright/intro-password/`에 저장합니다.
+
+### 공개 정적 호스팅의 한계
+
+1. GitHub Pages는 공개 정적 호스팅입니다.
+2. Password Gate는 UI 수준의 접근 억제입니다. 서버 측 접근제어가 아닙니다.
+3. 개발자 도구로 JavaScript나 sessionStorage를 변경하여 잠금을 우회할 수 있습니다.
+4. JavaScript 번들과 이미지 파일 URL에 직접 접근할 수 있으며, HTML·JS·이미지는 암호화되지 않습니다.
+5. 비밀번호 검증용 salt와 hash도 브라우저로 전달됩니다. SHA-256은 평문을 바로 읽지 못하게 할 뿐이며 오프라인 추측을 방지하지 않습니다.
+6. 가족 사진과 개인정보가 실제 비공개 처리되지는 않습니다.
+7. 소스 저장소가 공개되어 있으면 원본 데이터도 공개될 수 있습니다. 현재 소스는 익명 대표 이미지와 인물 없는 가족 stand-in을 사용하지만, 이미 공개한 실제 사진·개인정보가 있다면 Git 이력·과거 Pages 빌드 산출물·공개 URL도 별도로 점검해야 합니다. 이 기능으로 과거 공개 자료가 회수되지 않습니다.
+8. 실제 비공개가 필요하면 인증 지원 호스팅이나 정적 자산 암호화 방식으로 이전해야 합니다.

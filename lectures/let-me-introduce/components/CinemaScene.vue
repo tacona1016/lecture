@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { introUnlocked } from '../lib/intro-access-state'
 import { useIsSlideActive, useSlideContext } from '@slidev/client'
 import { usePreferredReducedMotion } from '@vueuse/core'
 import { scenes, type SceneKind } from '../content/scenes'
@@ -18,7 +19,7 @@ const reduced = usePreferredReducedMotion()
 const live = computed(() => ['slide', 'presenter'].includes($renderContext.value))
 // Slidev retains preloaded slide instances. Local interactions mount only for
 // the active slide, while overview/print receive a still composition.
-const mounted = computed(() => !live.value || active.value)
+const mounted = computed(() => introUnlocked.value && (!live.value || active.value))
 const animate = computed(() => live.value && active.value && reduced.value !== 'reduce')
 const index = computed(() => scenes.findIndex(scene => scene.kind === props.kind))
 const title = computed(() => scenes[index.value].title)

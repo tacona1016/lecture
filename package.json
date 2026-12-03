@@ -12,6 +12,7 @@
     "dev:logic": "npm run dev --workspace @lecture/logic --",
     "dev:intro": "npm run dev --workspace @lecture/let-me-introduce --",
     "build:intro": "npm run build --workspace @lecture/let-me-introduce --",
+    "password:intro": "npm run password --workspace @lecture/let-me-introduce --",
     "build": "node scripts/build-site.mjs",
     "preview": "node scripts/preview.mjs",
     "test": "node --test tests/*.test.mjs && npm run test --workspaces",

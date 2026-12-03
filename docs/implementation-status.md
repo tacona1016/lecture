@@ -1,5 +1,14 @@
 # Implementation status
 
+## 2026-12-03 · Intro Password Gate (local, no push/deployment)
+
+- Phase A–E: existing dirty workspace preserved; Intro-only standalone Vue root via `setup/main.ts`, pre-render hiding in `index.html`, inert/aria-hidden surfaces, capture-phase keyboard isolation, salted Web Crypto SHA-256, tab session/Lock and local password CLI implemented. Nine aliases and animation components preserved; CinemaScene has only an access-state mount condition.
+- Phase F: final real Playwright run passed at 1920×1080, 1366×768, 1280×720 plus 390×844. Nine scenes, entry/moving/settled states, philosophy reveal/reverse, timeline/gallery/network interactions, complete keyboard forward/reverse navigation, focus trap, refresh, repeated locking, new tab/context, blocked storage, config rotation, reduced motion, presenter/fullscreen/overview/print/invalid hash and public static resources/hash checked. Integrated portal/Logic/Intro smoke and explicit browser-state bypass confirmed. Zero page/console errors, HTTP 404 or external runtime requests. 88 screenshots saved.
+- Phase G: npm ci, npm test (20 tests), check:content, independent Intro build, integrated build and check:site passed (461 HTML/CSS references at /lecture/). Password CLI short-input warning verified in a real TTY, with no config written. Lockfile, slides.md, catalog, workflow, shared build/check scripts and existing animation components preserved.
+- Phase H: course AGENTS/README updated with password rotation commands, session semantics, implementation and all eight static-hosting limitations. No original personal images found in the current course content; complete remote Git history/previous public artifact audit is outside this local change and remains needed if personal originals were previously published.
+- Evidence: `output/intro-gate/`, `output/playwright/intro-password/`, before screen `output/playwright/intro-gate-before.png`. Test configs/builds remain separate from production hash and `dist/`.
+- Complete local implementation/QA record: `docs/INTRO_PASSWORD_GATE.md`. No push or publication performed. Next user action, if desired: choose a shareable password with `npm run password:intro`, rebuild and separately authorize deployment.
+
 ## 2026-12-03 · 운영 배포 완료
 
 사용자가 승인한 Monorepo와 Dynamic Personal Intro를 main에 반영했습니다. 배포 커밋은 cbbea1fcc8f3800d443299269fb1206651558f79입니다. [Actions Run 46972017449](https://github.com/tacona1016/lecture/actions/runs/46972017449)에서 Build와 Deploy가 모두 성공했고, Pages 배포 서비스의 Reported success를 확인했습니다.

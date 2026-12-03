@@ -8,7 +8,9 @@
     "dev": "slidev",
     "build": "node ../../scripts/build-lecture.mjs --without-notes",
     "preview": "node ../../scripts/preview.mjs --root dist --base /lecture/let-me-introduce/",
-    "test": "node scripts/check-content.mjs",
+    "test": "node --test tests/*.test.mjs && node scripts/check-content.mjs",
+    "password": "node scripts/set-password.mjs",
+    "test:browser": "node scripts/qa-password.mjs",
     "check:content": "node scripts/check-content.mjs",
     "check:build": "node ../../scripts/check-lecture-build.mjs"
   },
