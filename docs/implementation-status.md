@@ -1,5 +1,14 @@
 # Implementation status
 
+## 2026-12-03 · Intro Password Gate 공개 배포 완료
+
+- 사용자 추가 승인에 따라 원격 main에 앱 커밋 `ea026f8c80408261b5aeedc7f55c3dfcd40c3d72`를 반영했습니다. 부모 `42c8cee08c72dd381f8f634a2f5aeede7c9222df`에서 force 없는 fast-forward이며, Password Gate 관련 18개 파일만 변경했습니다. 기존 원격 258개 파일 중 252개는 그대로 보존되고 신규 파일 12개가 추가되었습니다. 포털·Logic·workflow·lockfile·기존 슬라이드/이미지/모션은 변경하지 않았습니다.
+- [Actions Run 47109822551](https://github.com/tacona1016/lecture/actions/runs/47109822551): Build `144265275680`, Deploy `144265664127` 모두 success. npm ci, 20 tests, 콘텐츠 검사, 통합 빌드, 461개 HTML/CSS 참조 검사가 통과했고 Pages 서비스가 해당 앱 커밋의 Reported success를 반환했습니다.
+- 공개 URL: https://tacona1016.github.io/lecture/let-me-introduce/ . 실제 Chrome의 새 context에서 1920×1080·1366×768·1280×720의 잠금/오답/정답/9장면/키보드/새로고침/Lock, 독립 browser context의 재입력, 포털과 Logic 공개 유지, 배포 해시 일치를 확인했습니다. 콘솔 오류·HTTP 404=0. 공개 이미지 직접 HTTP200도 확인했으며 UI 접근 억제의 한계는 그대로입니다.
+- 공개 검증은 성공했습니다. 배포 전에 열었던 브라우저의 이전 HTML 캐시로 발생한 첫 검사의 Lock 대기 오류는 새 context의 canonical URL 재검사로 구분·해결했습니다. 기존 탭에서 이전 화면이 보이면 새로고침하거나 새 브라우저 세션으로 접속합니다.
+- 원격 반영은 연결된 GitHub 도구를 사용했습니다. gh CLI 인증은 유효하지 않고 로컬 .git은 읽기 전용입니다. 로컬 HEAD `1d4cf1b`, 기존 미커밋 작업과 추가 사용자 Skill 설치 파일을 보존했습니다. 이후 Git 작업 전 원격 최신 main과 로컬 작업을 대조해야 합니다. 문서 결과 기록은 별도 `[skip ci]` 커밋으로 반영하여 앱을 다시 배포하지 않습니다.
+- 근거: `output/intro-gate/publish-application.json`, `ci-build.log`, `ci-deploy.log`, `live-report.json`, `output/playwright/intro-live-*.png`. 평문 비밀번호는 기록·Git에 저장하지 않았고 실제 사이트 검증에 쓰인 런타임 파일도 삭제했습니다. 설정 변경은 `npm run password:intro` 후 재빌드·배포합니다.
+
 ## 2026-12-03 · Intro Password Gate (local, no push/deployment)
 
 - Phase A–E: existing dirty workspace preserved; Intro-only standalone Vue root via `setup/main.ts`, pre-render hiding in `index.html`, inert/aria-hidden surfaces, capture-phase keyboard isolation, salted Web Crypto SHA-256, tab session/Lock and local password CLI implemented. Nine aliases and animation components preserved; CinemaScene has only an access-state mount condition.
